@@ -63,3 +63,7 @@ jupyter lab
 ```
 
 The GitHub Actions workflow runs the notebook on pushes and pull requests.
+
+## Proyectos
+
+- [Atlas · Reto financiero FEMSA](atlas-reto-financiero/README.md): preparación de registros contables, reglas de auditoría en Databricks y tablero en Power BI.

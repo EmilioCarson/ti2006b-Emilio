@@ -1,0 +1,14 @@
+fecha_desde,fecha_fin_exclusiva,source,target,rule,count,comparable,unusual,extreme,ambiguous,novel,rare,log_unusual,empirical_comparable,empirical,both_amount_methods
+2026-09-01,2026-10-01,Activos,Pasivos,Sin regla,2918,2918,189,76,2026,0,0,14,2918,38,38
+2026-09-01,2026-10-01,Activos,Ingresos,Sin regla,1984,1984,124,52,1984,0,0,10,1984,26,26
+2026-09-01,2026-10-01,Efectivo,Activos,Sin regla,1676,1676,106,33,0,0,0,6,1676,15,15
+2026-09-01,2026-10-01,Gastos,Pasivos,Sin regla,1284,1284,108,48,1284,0,0,9,1284,10,10
+2026-09-01,2026-10-01,Pasivos,Efectivo,Sin regla,1152,1152,86,34,0,0,0,11,1152,12,12
+2026-09-01,2026-10-01,Gastos,Efectivo,R02,332,332,12,12,0,0,0,12,332,3,3
+2026-09-01,2026-10-01,Provisiones,Pasivos,Sin regla,103,103,11,4,0,0,0,0,103,2,2
+2026-09-01,2026-10-01,Gastos,Provisiones,Sin regla,102,102,8,1,0,0,0,0,102,0,0
+2026-09-01,2026-10-01,Gastos,Activos,R03,81,81,4,3,0,0,0,0,81,2,2
+2026-09-01,2026-10-01,Efectivo,Ingresos,R01,60,60,9,8,0,0,0,5,29,0,0
+2026-09-01,2026-10-01,Provisiones,Ingresos,R04,14,0,0,0,0,0,0,0,0,0,0
+2026-09-01,2026-10-01,Activos,Provisiones,R05,2,0,0,0,0,0,2,0,0,0,0
+2026-09-01,2026-10-01,Pasivos,Ingresos,R04,1,0,0,0,0,1,0,0,0,0,0

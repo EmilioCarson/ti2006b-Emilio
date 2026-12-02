@@ -1,0 +1,25 @@
+{
+  "version": "0.1.0-piloto",
+  "estado": "exploratorio",
+  "alcance": "Muestra sintetica del socio. Comparaciones de familias por sociedad, ejercicio y documento.",
+  "familias": {
+    "efectivo": ["Efectivo", "Efectivo y equivalentes", "Caja Chica y fondo fijo", "Efectivo - Deposito Liquidación Vendedores"],
+    "ingreso": ["Ingresos", "Ventas"],
+    "gasto": ["Gastos", "Gastos de Administracion", "Otros Gastos"],
+    "activo": ["Clientes", "Inventarios", "Activo fijo", "Propiedad, Planta y Equipo", "Terrenos"],
+    "pasivo": ["Pasivos", "Proveedores", "Proveedores - FAR"],
+    "provision": ["Provisiones", "Provisiones Nómina"]
+  },
+  "reglas": [
+    {"id": "R01", "nombre": "Efectivo o equivalentes e ingresos", "pares": [["efectivo", "ingreso"]]},
+    {"id": "R02", "nombre": "Efectivo o equivalentes y gastos", "pares": [["efectivo", "gasto"]]},
+    {"id": "R03", "nombre": "Activos y gastos", "pares": [["activo", "gasto"]]},
+    {"id": "R04", "nombre": "Pasivos o provisiones e ingresos", "pares": [["pasivo", "ingreso"], ["provision", "ingreso"]]},
+    {"id": "R05", "nombre": "Activos y provisiones", "pares": [["activo", "provision"]]}
+  ],
+  "flujos_pendientes": {
+    "FAR": "Validar la referencia de origen y contar con ejemplos de ambas poblaciones.",
+    "R06": "Obtener referencias de proyecto, activo y evidencia de aprobación.",
+    "R07": "Obtener referencias de orden, recepción, factura y documento de compensación."
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "version_reglas": "0.1.0-piloto",
+  "estado_configuracion": "exploratorio",
+  "escenario": "Muestra sintetica del socio. Comparaciones de familias por sociedad, ejercicio y documento.",
+  "calidad": {
+    "lineas_importadas": 200000,
+    "lineas_preparadas": 200000,
+    "lineas_con_clave_incompleta": 0,
+    "asientos": 84893,
+    "sociedades_observadas": 4,
+    "fecha_contable_min": "2026-01-02",
+    "fecha_contable_max": "2026-09-30",
+    "lineas_sin_ambos_campos_unidad": 184496
+  },
+  "poblacion": {
+    "asientos_en_alcance": 84893,
+    "asientos_con_cobertura_completa": 56684,
+    "asientos_con_cobertura_incompleta": 28209,
+    "candidatos_distintos": 4449,
+    "candidatos_con_cobertura_incompleta": 0
+  },
+  "estados_por_regla": [
+    {
+      "regla_id": "R01",
+      "nombre": "Efectivo o equivalentes e ingresos",
+      "asientos_en_alcance": 84893,
+      "coincidencia": 547,
+      "sin_coincidencia": 56137,
+      "no_evaluable": 28209
+    },
+    {
+      "regla_id": "R02",
+      "nombre": "Efectivo o equivalentes y gastos",
+      "asientos_en_alcance": 84893,
+      "coincidencia": 3194,
+      "sin_coincidencia": 53490,
+      "no_evaluable": 28209
+    },
+    {
+      "regla_id": "R03",
+      "nombre": "Activos y gastos",
+      "asientos_en_alcance": 84893,
+      "coincidencia": 596,
+      "sin_coincidencia": 56088,
+      "no_evaluable": 28209
+    },
+    {
+      "regla_id": "R04",
+      "nombre": "Pasivos o provisiones e ingresos",
+      "asientos_en_alcance": 84893,
+      "coincidencia": 58,
+      "sin_coincidencia": 56626,
+      "no_evaluable": 28209
+    },
+    {
+      "regla_id": "R05",
+      "nombre": "Activos y provisiones",
+      "asientos_en_alcance": 84893,
+      "coincidencia": 54,
+      "sin_coincidencia": 56630,
+      "no_evaluable": 28209
+    }
+  ],
+  "causas_no_evaluables": [
+    {
+      "motivo_no_evaluable": "RUBRO_FUERA_DEL_MAPEO_PILOTO",
+      "evaluaciones": 141045
+    }
+  ],
+  "origen_far": {
+    "cuentas_en_catalogo": 5,
+    "lineas_con_rubro_far": 0,
+    "estado": "NO_EVALUABLE",
+    "porcentaje_fuera_de_far": null,
+    "motivo": "Validar la referencia de origen y contar con ejemplos de ambas poblaciones."
+  },
+  "otros_flujos_pendientes": {
+    "R06": "Obtener referencias de proyecto, activo y evidencia de aprobación.",
+    "R07": "Obtener referencias de orden, recepción, factura y documento de compensación."
+  },
+  "evidencia": {
+    "insumo_sha256": "94c9646a569882de324ed5fb8c472368378a2b8c85c0b8249b1e0d916ecdeed6",
+    "configuracion_sha256": "9003528d0443a6e408f9669b3a4e00d2b34ee45a0d82d0ab44883b9037cf5dbf",
+    "sql_preparacion_sha256": "17a153b5af2f294f6b246cd6aa987c683dd5fe7b0de2d4b108299563c0a22755",
+    "sql_evaluacion_sha256": "726362299684636d9cb044d35f3f6b2f0a1465aaa7d2eecbdd62ddac0db462bc",
+    "motor_local": "SQLite 3.53.1"
+  }
+}

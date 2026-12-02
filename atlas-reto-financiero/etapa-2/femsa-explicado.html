@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>El reto FEMSA explicado paso a paso</title>
+  <style>
+    :root {
+      --page: #edece5;
+      --paper: #f9f7ef;
+      --ink: #162e29;
+      --muted: #4d625b;
+      --line: #ccd4c7;
+      --deep: #102d29;
+      --accent: #0b6254;
+      --lime: #e8f39c;
+      --sage: #e1ebde;
+      --white: #fffdf4;
+      --sans: Aptos, "Segoe UI", system-ui, sans-serif;
+      --display: Georgia, "Times New Roman", serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 var(--sans); }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; opacity: .47; }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #1e8272; outline-offset: 3px; }
+    .shell { width: min(1112px, calc(100% - 44px)); margin: 0 auto 38px; }
+    .mast {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; min-height: 69px; border-bottom: 1px solid #d4dbce;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: .93rem; font-weight: 750; }
+    .brand-mark {
+      display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+      background: var(--deep); color: var(--lime); font: bold italic 1.04rem var(--display);
+    }
+    .mast-note { margin: 0; color: var(--muted); font-size: .88rem; text-align: right; }
+    .chapter-nav { margin: 15px 0; }
+    .chapter-nav ol {
+      list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .chapter-nav button {
+      width: 100%; min-height: 39px; padding: 7px 5px; border: 0; border-radius: 6px; background: transparent;
+      color: var(--muted); font-size: .84rem; font-weight: 670; text-align: center;
+    }
+    .chapter-nav button:hover { background: #dde5d9; color: var(--ink); }
+    .chapter-nav button[aria-current="step"] { background: var(--deep); color: var(--white); }
+    .chapter-no { margin-right: .3em; font-variant-numeric: tabular-nums; opacity: .76; }
+    .player {
+      border-radius: 19px; background: var(--paper); border: 1px solid #cad3c4;
+      overflow: hidden; box-shadow: 0 14px 40px rgb(28 45 32 / .09);
+    }
+    .screen { position: relative; overflow: hidden; }
+    .scene { min-height: 464px; padding: clamp(28px, 4.7vw, 55px); }
+    .scene.dark { color: var(--white); background: var(--deep); }
+    .scene > * { max-width: 100%; }
+    .scene.enter { animation: arrive .43s ease both; }
+    @keyframes arrive { from { opacity: .35; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+    .kicker {
+      margin: 0 0 10px; color: var(--accent); font-size: .78rem; font-weight: 800;
+      letter-spacing: .12em; text-transform: uppercase;
+    }
+    .dark .kicker { color: var(--lime); }
+    h1, h2 { margin: 0; font-family: var(--display); line-height: 1.03; font-weight: 400; letter-spacing: -.04em; }
+    h1 { font-size: clamp(3rem, 6vw, 5.2rem); max-width: 11ch; }
+    h2 { font-size: clamp(2.2rem, 4.45vw, 3.75rem); }
+    h3, p { margin: 0; }
+    .lede { margin-top: 14px; max-width: 60ch; font-size: clamp(1rem, 2vw, 1.22rem); color: var(--muted); }
+    .dark .lede { color: #d0ded5; }
+    .split { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: clamp(23px, 5vw, 57px); }
+    .hero { min-height: 464px; }
+    .hero h1 em { color: var(--lime); font-weight: 400; }
+    .hero .lede { max-width: 35ch; margin-top: 20px; }
+    .hero-visual {
+      display: grid; gap: 18px; min-width: 0; border-radius: 10px; background: #1b3b33;
+      padding: clamp(17px, 3vw, 28px);
+    }
+    .hero-visual h3 { margin-bottom: 3px; font-size: 1rem; font-weight: 700; }
+    .hero-visual p { color: #ccded3; font-size: .91rem; }
+    .hero-row { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: start; }
+    .dot {
+      display: grid; place-items: center; width: 31px; height: 31px; color: var(--deep);
+      background: var(--lime); border-radius: 50%; font-size: .88rem; font-weight: 800;
+    }
+    .hero-row:nth-child(2) .dot { background: #c3ddc3; }
+    .hero-row:nth-child(3) .dot { background: #f5efd6; }
+    .example { margin-top: 23px; display: grid; grid-template-columns: 1.18fr .82fr; gap: 22px; }
+    .journal { border: 1px solid #c8d1c2; border-radius: 9px; overflow: hidden; background: #fffdf7; }
+    .journal-title { padding: 10px 14px; background: var(--sage); font-size: .85rem; font-weight: 740; color: var(--ink); }
+    .journal table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+    .journal th, .journal td { padding: 11px 13px; font-size: .93rem; border-bottom: 1px solid #e3e8dd; text-align: left; }
+    .journal th { color: var(--muted); font-weight: 650; }
+    .journal tbody tr:last-child td { border-bottom: 0; }
+    .journal td:nth-child(2), .journal td:nth-child(3) { white-space: nowrap; }
+    .journal td:last-child, .journal th:last-child { text-align: right; }
+    .doc-key { font-weight: 800; color: var(--accent); }
+    .answer { align-self: center; padding: 7px 0 7px 20px; border-left: 2px solid var(--accent); }
+    .answer h3 { font: 1.4rem/1.15 var(--display); }
+    .quiz-buttons { display: flex; flex-wrap: wrap; gap: 7px; margin: 11px 0 7px; }
+    .small-button {
+      border: 1px solid #9db4a5; background: #fdfcf6; border-radius: 6px;
+      min-height: 38px; padding: 6px 11px; color: var(--ink); font-size: .86rem; font-weight: 700;
+    }
+    .small-button:hover { border-color: var(--accent); color: var(--accent); }
+    .small-button[aria-pressed="true"] { background: var(--sage); border-color: var(--accent); }
+    .feedback { min-height: 2.7em; color: var(--muted); font-size: .92rem; }
+    .process {
+      list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px; counter-reset: level;
+    }
+    .process li { padding: 14px 2px 2px; border-top: 2px solid #afc4af; }
+    .process li:nth-child(2) { border-top-color: var(--accent); }
+    .process li:nth-child(3) { border-top-style: dashed; }
+    .process h3 { font: 1.34rem/1.24 var(--display); }
+    .process p { margin-top: 6px; color: var(--muted); font-size: .94rem; }
+    .number-line {
+      display: flex; flex-wrap: wrap; gap: 9px 23px; margin-top: 23px; padding-top: 11px;
+      border-top: 1px solid var(--line); align-items: baseline; color: var(--muted); font-size: .9rem;
+    }
+    .number-line strong { font: 1.92rem/1 var(--display); color: var(--accent); font-variant-numeric: lining-nums; }
+    .finding-list { display: grid; margin-top: 20px; }
+    .finding {
+      display: grid; grid-template-columns: minmax(105px, .28fr) 1fr; align-items: baseline;
+      gap: 12px; border-top: 1px solid var(--line); padding: 11px 0;
+    }
+    .finding strong { font: clamp(1.4rem, 3vw, 2.12rem)/1 var(--display); color: var(--accent); }
+    .finding p { font-size: .96rem; }
+    .question-grid { margin-top: 20px; display: grid; grid-template-columns: minmax(124px, .37fr) minmax(0, 1fr); gap: 22px; }
+    .question-buttons { display: grid; align-content: start; gap: 3px; }
+    .question-buttons button {
+      display: flex; gap: 7px; text-align: left; align-items: baseline; min-height: 28px;
+      padding: 4px 7px; border: 1px solid transparent; border-radius: 5px; background: transparent;
+      color: var(--muted); font-size: .81rem; font-weight: 650; line-height: 1.2;
+    }
+    .question-buttons button:hover { background: var(--sage); color: var(--ink); }
+    .question-buttons button[aria-pressed="true"] {
+      background: var(--deep); color: var(--white); border-color: var(--deep);
+    }
+    .question-panel { color: var(--ink); border-left: 1px solid var(--line); padding-left: 20px; }
+    .question-panel header { font: clamp(1.32rem, 2.2vw, 1.85rem)/1.14 var(--display); }
+    .q-block { margin-top: 12px; }
+    .q-block h3 { font-size: .74rem; color: var(--accent); letter-spacing: .08em; text-transform: uppercase; }
+    .q-block p { margin-top: 3px; line-height: 1.42; font-size: .94rem; }
+    .q-block.outcome { border-top: 1px solid var(--line); padding-top: 9px; }
+    .pilot { margin-top: 20px; list-style: none; padding: 0; counter-reset: pilot; }
+    .pilot li {
+      counter-increment: pilot; display: grid; grid-template-columns: 30px 1fr;
+      gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); align-items: baseline; font-size: .96rem;
+    }
+    .pilot li::before {
+      content: counter(pilot); display: grid; place-items: center; width: 25px; height: 25px;
+      border: 1px solid #a4bcac; border-radius: 50%; color: var(--accent); font-weight: 750; font-size: .74rem;
+    }
+    .aside { margin-top: 9px; color: var(--muted); font-size: .9rem; }
+    .recap {
+      max-width: 46ch; margin: 22px 0 16px; color: var(--white); font: clamp(1.32rem, 2.8vw, 2.1rem)/1.32 var(--display);
+    }
+    .recap em { color: var(--lime); }
+    .recap-tail { color: #d0ded5; font-size: .97rem; max-width: 65ch; }
+    .captions {
+      background: #e7ecdf; border-top: 1px solid #c9d4c5; min-height: 67px; padding: 11px 20px;
+      color: var(--ink); display: grid; place-items: center; text-align: center;
+    }
+    .captions p { max-width: 77ch; font-size: .94rem; line-height: 1.45; }
+    .controls { background: #fdfcf5; padding: 10px 17px 13px; }
+    .controls-top { display: flex; gap: 11px; align-items: center; color: var(--muted); font-size: .81rem; }
+    .time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .scrubber { flex: 1; width: 0; min-width: 30px; height: 23px; cursor: pointer; accent-color: var(--accent); }
+    .controls-row { display: flex; align-items: center; gap: 7px; margin-top: 5px; }
+    .controls-row button {
+      min-height: 38px; padding: 6px 10px; border: 1px solid #b8c7b8; border-radius: 6px;
+      background: transparent; color: var(--ink); font-size: .85rem; font-weight: 700; white-space: nowrap;
+    }
+    .controls-row button:hover:not(:disabled) { background: var(--sage); }
+    .controls-row .play { color: var(--white); background: var(--deep); border-color: var(--deep); min-width: 103px; }
+    .controls-row .play:hover { background: var(--accent); border-color: var(--accent); }
+    .play-symbol { margin-right: .3em; }
+    .current-label { margin-left: auto; text-align: right; color: var(--muted); font-size: .83rem; }
+    .footer { margin: 14px auto 0; text-align: center; color: var(--muted); font-size: .82rem; }
+    @media (max-width: 720px) {
+      .shell { width: calc(100% - 26px); margin-bottom: 23px; }
+      .mast { min-height: 56px; }
+      .chapter-nav { margin: 9px 0; }
+      .chapter-nav ol { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px 3px; }
+      .chapter-nav button { font-size: .76rem; min-height: 32px; }
+      .split, .example { grid-template-columns: 1fr; }
+      .scene { min-height: 415px; padding: 22px 17px 24px; }
+      .hero h1 { max-width: 12ch; }
+      .hero-visual { gap: 12px; }
+      .hero .lede { margin-top: 11px; }
+      .journal th, .journal td { padding: 8px 9px; font-size: .83rem; }
+      .answer { padding-left: 13px; }
+      .process { grid-template-columns: 1fr; gap: 9px; margin-top: 17px; }
+      .process li { padding-top: 7px; }
+      .process p { margin-top: 3px; }
+      .number-line { margin-top: 13px; gap: 6px 12px; }
+      .number-line strong { font-size: 1.56rem; }
+      .captions { padding: 9px 10px; }
+      .captions p { font-size: .87rem; }
+    }
+    @media (max-width: 510px) {
+      .mast-note { font-size: .73rem; }
+      .finding { grid-template-columns: 97px 1fr; gap: 6px; }
+      .question-grid { grid-template-columns: 1fr; gap: 11px; }
+      .question-buttons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .question-buttons button { align-items: center; min-height: 30px; padding: 3px 4px; gap: 4px; font-size: .72rem; }
+      .question-panel { padding: 9px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+      .q-block { margin-top: 8px; }
+      .q-block p { font-size: .87rem; }
+      .controls { padding: 8px 8px 10px; }
+      .controls-row { gap: 5px; }
+      .controls-row button { padding: 5px 7px; font-size: .78rem; }
+      .controls-row .play { min-width: 83px; }
+      .current-label { font-size: .72rem; max-width: 12ch; line-height: 1.12; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scene.enter { animation: none; }
+    }
+  </style>
+</head>
+<body>
+<main class="shell">
+  <header class="mast">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">A</span> Equipo Atlas</div>
+    <p class="mast-note">Reto FEMSA · Guía de la etapa 2</p>
+  </header>
+
+  <nav class="chapter-nav" aria-label="Escenas de la presentación">
+    <ol>
+      <li><button type="button" data-chapter="0" aria-current="step"><span class="chapter-no">1</span> El reto</button></li>
+      <li><button type="button" data-chapter="1"><span class="chapter-no">2</span> El asiento</button></li>
+      <li><button type="button" data-chapter="2"><span class="chapter-no">3</span> El Excel</button></li>
+      <li><button type="button" data-chapter="3"><span class="chapter-no">4</span> Hallazgos</button></li>
+      <li><button type="button" data-chapter="4"><span class="chapter-no">5</span> Preguntas</button></li>
+      <li><button type="button" data-chapter="5"><span class="chapter-no">6</span> El piloto</button></li>
+      <li><button type="button" data-chapter="6"><span class="chapter-no">7</span> Tu explicación</button></li>
+    </ol>
+  </nav>
+
+  <article class="player" aria-label="Explicación interactiva del reto FEMSA">
+    <div class="screen">
+      <section class="scene hero split dark" data-scene="0" aria-labelledby="intro-title">
+        <div>
+          <p class="kicker">El reto financiero</p>
+          <h1 id="intro-title">¿Qué vamos a hacer con el <em>Excel?</em></h1>
+          <p class="lede">Ayudar a Auditoría a decidir qué movimientos revisar y mostrarle dónde encontrarlos.</p>
+        </div>
+        <div class="hero-visual" aria-label="Recorrido de la explicación">
+          <div class="hero-row"><span class="dot" aria-hidden="true">1</span><div><h3>Identificar el movimiento</h3><p>Entender qué líneas pertenecen a la misma operación.</p></div></div>
+          <div class="hero-row"><span class="dot" aria-hidden="true">2</span><div><h3>Explicar por qué lo señalamos</h3><p>Aplicar un criterio acordado con FEMSA.</p></div></div>
+          <div class="hero-row"><span class="dot" aria-hidden="true">3</span><div><h3>Volver al dato de origen</h3><p>Abrir el asiento desde la alerta.</p></div></div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="1" aria-labelledby="example-title" hidden>
+        <p class="kicker">Ejemplo ficticio</p>
+        <h2 id="example-title">¿Cómo se agrupan las líneas?</h2>
+        <p class="lede">Imagina una venta de <strong>$1,000</strong>. Una línea registra el dinero que entró y otra registra el ingreso de la venta.</p>
+        <div class="example">
+          <div class="journal">
+            <p class="journal-title">Sociedad A · Ejercicio 2026</p>
+            <table aria-label="Dos líneas ficticias de una venta">
+              <thead><tr><th scope="col">Documento</th><th scope="col">Cuenta</th><th scope="col">Lado</th><th scope="col">Importe</th></tr></thead>
+              <tbody>
+                <tr><td class="doc-key">125</td><td>Efectivo</td><td>Cargo</td><td>$1,000</td></tr>
+                <tr><td class="doc-key">125</td><td>Ingresos</td><td>Abono</td><td>$1,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="answer">
+            <h3>¿Cuántos asientos hay?</h3>
+            <div class="quiz-buttons">
+              <button class="small-button" type="button" data-answer="1" aria-pressed="false">Un asiento</button>
+              <button class="small-button" type="button" data-answer="2" aria-pressed="false">Dos asientos</button>
+            </div>
+            <p class="feedback" id="feedback" aria-live="polite">Fíjate en el número de documento.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="2" aria-labelledby="excel-title" hidden>
+        <p class="kicker">Lo que tenemos y lo que sigue</p>
+        <h2 id="excel-title">Qué hacemos con los datos</h2>
+        <p class="lede">El Excel de práctica trae un diario contable y cuatro listas con las cuentas, las empresas del grupo, los tipos de documento y los usuarios.</p>
+        <ol class="process">
+          <li><h3>Conservar el Excel</h3><p>Guardamos el original tal como llegó. Sirve para comprobar cualquier resultado.</p></li>
+          <li><h3>Preparar la copia</h3><p>Ya ordenamos las fechas, asociamos los códigos con sus nombres y agrupamos los asientos usando SQL.</p></li>
+          <li><h3>Construir el tablero</h3><p>Tras probar las reglas, mostraremos las alertas en Power BI y podremos abrir el asiento que las generó.</p></li>
+        </ol>
+        <div class="number-line"><span><strong>200,000</strong> líneas conservadas</span><span><strong>84,893</strong> asientos agrupados</span></div>
+      </section>
+
+      <section class="scene" data-scene="3" aria-labelledby="findings-title" hidden>
+        <p class="kicker">Resultados de la exploración</p>
+        <h2 id="findings-title">Tres cosas que vimos</h2>
+        <p class="lede">Estas cifras nos dicen qué aclarar antes de decidir cómo mostrar los datos.</p>
+        <div class="finding-list">
+          <div class="finding"><strong>92.25 %</strong><p>de las líneas vienen sin los dos campos de unidad. Cuando están informados, la etiqueta es <b>PZA</b>.</p></div>
+          <div class="finding"><strong>3,627</strong><p>líneas se capturaron después de su mes contable. La fecha de captura y la fecha contable pueden ser distintas.</p></div>
+          <div class="finding"><strong>2,544</strong><p>asientos quedan con un centavo de diferencia al sumar sus importes convertidos a pesos mexicanos.</p></div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="4" aria-labelledby="questions-title" hidden>
+        <p class="kicker">La reunión con FEMSA</p>
+        <h2 id="questions-title">Por qué hicimos cada pregunta</h2>
+        <div class="question-grid">
+          <div class="question-buttons" aria-label="Preguntas para FEMSA">
+            <button type="button" data-question="0" aria-pressed="true"><span>1</span> Prioridad</button>
+            <button type="button" data-question="1" aria-pressed="false"><span>2</span> Asiento y fecha</button>
+            <button type="button" data-question="2" aria-pressed="false"><span>3</span> Reglas y excepciones</button>
+            <button type="button" data-question="3" aria-pressed="false"><span>4</span> Cruce de documentos</button>
+            <button type="button" data-question="4" aria-pressed="false"><span>5</span> Saldos</button>
+            <button type="button" data-question="5" aria-pressed="false"><span>6</span> Unidad y piezas</button>
+            <button type="button" data-question="6" aria-pressed="false"><span>7</span> Cobertura y estados</button>
+            <button type="button" data-question="7" aria-pressed="false"><span>8</span> Usuarios y origen</button>
+            <button type="button" data-question="8" aria-pressed="false"><span>9</span> Prueba y acceso</button>
+          </div>
+          <div class="question-panel" aria-live="polite" aria-atomic="true">
+            <header id="q-title">¿Qué quieren revisar primero?</header>
+            <div class="q-block"><h3>Qué vimos</h3><p id="q-context">El Excel contiene varias sociedades y meses.</p></div>
+            <div class="q-block"><h3>Qué preguntamos</h3><p id="q-question">¿Qué decisión quieren tomar al abrir el tablero y con qué sociedad y periodo arrancamos?</p></div>
+            <div class="q-block outcome"><h3>Para qué nos sirve</h3><p id="q-decision">Elegimos una prueba pequeña que ayude con una revisión real de Auditoría.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="5" aria-labelledby="pilot-title" hidden>
+        <p class="kicker">Próxima etapa</p>
+        <h2 id="pilot-title">Cómo empezaría el piloto</h2>
+        <p class="lede">Probamos primero R01, la regla que busca efectivo e ingresos en el mismo asiento.</p>
+        <ol class="pilot">
+          <li><span><b>Elegimos el alcance.</b> Acordamos una sociedad y un periodo con FEMSA.</span></li>
+          <li><span><b>Probamos dos casos.</b> Un asiento que Auditoría sí revisaría y una venta de contado que confirme como excepción.</span></li>
+          <li><span><b>Revisamos la salida.</b> Abrimos la alerta y comprobamos que lleva a las líneas correctas del Excel.</span></li>
+          <li><span><b>Pasamos a Power BI.</b> Repetimos el método con R02 a R05 y mostramos los casos que necesitan revisión.</span></li>
+        </ol>
+        <p class="aside">Las reglas de compras y activos requieren datos adicionales para enlazar documentos.</p>
+      </section>
+
+      <section class="scene dark" data-scene="6" aria-labelledby="recap-title" hidden>
+        <p class="kicker">En tus palabras</p>
+        <h2 id="recap-title">Así puedes explicarlo</h2>
+        <blockquote class="recap">Nos dieron un Excel de movimientos. <em>Ya juntamos las líneas que pertenecen al mismo asiento.</em> Le preguntamos a FEMSA cuándo debería aparecer una alerta para poder probarla y mostrarla en Power BI.</blockquote>
+        <p class="recap-tail">El avance que podemos mostrar hoy es la base preparada y los hallazgos. El piloto y el tablero son los pasos que siguen.</p>
+      </section>
+    </div>
+
+    <div class="captions" aria-label="Narración escrita"><p id="caption">Tenemos muchas líneas contables. La idea es que Auditoría sepa dónde empezar y pueda abrir el registro que explica cada alerta.</p></div>
+    <div class="controls">
+      <div class="controls-top">
+        <span class="time"><span id="current-time">0:00</span> / <span id="duration"></span></span>
+        <input type="range" min="0" value="0" step="0.1" class="scrubber" id="scrubber" aria-label="Barra de progreso de la presentación">
+      </div>
+      <div class="controls-row">
+        <button type="button" class="play" id="play"><span class="play-symbol" id="play-symbol" aria-hidden="true">▶</span><span id="play-label">Reproducir</span></button>
+        <button type="button" id="previous" disabled>Anterior</button>
+        <button type="button" id="next">Siguiente</button>
+        <span class="current-label" id="current-label" aria-live="polite">1 de 7 · El reto</span>
+      </div>
+    </div>
+  </article>
+  <p class="footer">Usa las escenas para repasar. En «Preguntas», toca un tema para ver qué decisión nos ayuda a tomar.</p>
+  <noscript><p class="footer">Activa JavaScript en el navegador para usar el reproductor.</p></noscript>
+</main>
+<script>
+  (() => {
+    const questions = [
+      {
+        title: '¿Qué quieren revisar primero?',
+        context: 'El Excel contiene varias sociedades y meses.',
+        ask: '¿Qué decisión quieren tomar al abrir el tablero y con qué sociedad y periodo arrancamos?',
+        decision: 'Elegimos una prueba pequeña que ayude con una revisión real de Auditoría.',
+        caption: 'Esta pregunta nos da un punto de partida. Primero elegimos un caso de uso y un mes que le sirvan a quien revisa.',
+      },
+      {
+        title: '¿Qué identifica un asiento y qué fecha usamos?',
+        context: 'El mismo número de documento puede repetirse entre sociedades. Algunas líneas se capturan después de su mes contable.',
+        ask: '¿La combinación de sociedad, ejercicio y número sirve para identificar el asiento en SAP? ¿Qué fecha debe usar el filtro?',
+        decision: 'Sabemos qué líneas juntar y en qué mes mostrar cada asiento.',
+        caption: 'Unimos las líneas por una clave y filtramos por una fecha. Si esas dos decisiones cambian, también cambian los resultados.',
+      },
+      {
+        title: '¿Cuándo merece una alerta?',
+        context: 'Una venta de contado válida puede registrar efectivo e ingresos en el mismo asiento.',
+        ask: '¿Qué cuentas entran en cada regla? ¿Qué casos son excepciones y cómo se reconocen?',
+        decision: 'Podemos probar un caso que debe aparecer y otro que Auditoría dejaría pasar.',
+        caption: 'La combinación de cuentas orienta la revisión. FEMSA nos ayuda a reconocer cuándo esa combinación es normal.',
+      },
+      {
+        title: '¿Cómo unimos compras y activos?',
+        context: 'Una compra puede generar un asiento al recibir la mercancía y otro al registrar la factura.',
+        ask: '¿Qué campos enlazan el asiento con el proyecto, la orden, la recepción o la factura?',
+        decision: 'Sabemos si podemos seguir la operación entre documentos y probar las reglas R06 y R07.',
+        caption: 'En R06 y R07 hay que seguir una historia que continúa en otro documento. La clave permite encontrar la continuación.',
+      },
+      {
+        title: '¿Contra qué comprobamos los saldos?',
+        context: 'En 2,544 asientos aparece un centavo de diferencia al sumar los importes convertidos a pesos.',
+        ask: '¿Qué reporte contable usamos de referencia y qué diferencia aceptan por redondeo?',
+        decision: 'Podemos comprobar los saldos del tablero y decidir cuáles diferencias vale la pena revisar.',
+        caption: 'La balanza es un reporte contable con el que podemos comparar los totales de las cuentas.',
+      },
+      {
+        title: '¿Qué quieren decir los campos de unidad?',
+        context: 'Los dos campos están vacíos en 92.25 % de las líneas. En las demás, la etiqueta de unidad es PZA.',
+        ask: '¿El número es una cantidad de piezas? ¿En qué movimientos debería aparecer?',
+        decision: 'Sabemos cuándo podemos sumar piezas y cuándo debemos dejar el valor vacío.',
+        caption: 'Un campo vacío nos deja sin información. La respuesta de FEMSA dirá si era esperable en ese tipo de movimiento.',
+      },
+      {
+        title: '¿Cómo medimos cuánto se revisó?',
+        context: 'En un periodo puede haber 100 asientos en el alcance y datos suficientes para evaluar 90.',
+        ask: '¿Les sirve medir esa cobertura? ¿En qué momento dan una alerta por revisada o cerrada?',
+        decision: 'Mostramos 90 % de cobertura, explicamos qué pasó con los 10 restantes y distinguimos las alertas que siguen abiertas.',
+        caption: 'Cobertura es la parte que pudimos evaluar del total acordado. El estado de la alerta dice qué pasó durante la revisión.',
+      },
+      {
+        title: '¿Cómo leemos el usuario y el origen?',
+        context: 'Algunos usuarios de sistema aparecen en distintas sociedades. También hay códigos A y M por línea.',
+        ask: '¿Cuándo es válido operar en varias sociedades? ¿Qué significan A y M en comparación con el catálogo?',
+        decision: 'Podemos describir bien el origen de un registro y conservar el contexto que necesita el auditor.',
+        caption: 'El usuario y los códigos describen cómo se registró la línea. FEMSA debe confirmar qué representan en su operación.',
+      },
+      {
+        title: '¿Cómo sabremos que el tablero sirve?',
+        context: 'Cada tipo de usuario necesita información y permisos distintos.',
+        ask: '¿Con qué caso probarían el tablero? ¿Quién debe poder abrir o descargar las líneas?',
+        decision: 'Tenemos una prueba de aceptación concreta y sabemos qué detalle mostrar a cada persona.',
+        caption: 'La prueba final es práctica. El auditor abre una alerta, encuentra las líneas correctas y explica qué va a revisar.',
+      },
+    ];
+
+    const chapterNames = ['El reto', 'El asiento', 'El Excel', 'Hallazgos', 'Preguntas', 'El piloto', 'Tu explicación'];
+    const playlist = [
+      { chapter: 0, seconds: 13, caption: 'Tenemos muchas líneas contables. La idea es que Auditoría sepa dónde empezar y pueda abrir el registro que explica cada alerta.' },
+      { chapter: 1, seconds: 19, caption: 'Las dos líneas tienen la misma sociedad, el mismo ejercicio y el mismo documento. Por eso pertenecen a un asiento.' },
+      { chapter: 2, seconds: 21, caption: 'Conservamos el archivo que nos enviaron. SQL nos permite trabajar sobre la copia, relacionar sus hojas y preparar los datos para el tablero.' },
+      { chapter: 3, seconds: 21, caption: 'Encontramos campos vacíos, diferencias entre fechas y diferencias de un centavo que toca validar. Cada hallazgo nos dio una pregunta para FEMSA.' },
+      ...questions.map((question, index) => ({ chapter: 4, question: index, seconds: 14, caption: question.caption })),
+      { chapter: 5, seconds: 22, caption: 'Empezamos pequeño. Si la regla encuentra el caso que Auditoría reconoce y permite volver al Excel, repetimos el método con las demás reglas del piloto.' },
+      { chapter: 6, seconds: 17, caption: 'Para explicarlo, sigue este orden. Primero el Excel, luego el asiento y al final el criterio que necesitamos validar con FEMSA.' },
+    ];
+
+    const byId = id => document.getElementById(id);
+    const scenes = [...document.querySelectorAll('[data-scene]')];
+    const chapters = [...document.querySelectorAll('[data-chapter]')];
+    const questionButtons = [...document.querySelectorAll('[data-question]')];
+    const range = byId('scrubber');
+    const play = byId('play');
+    let total = 0;
+    for (const frame of playlist) {
+      frame.start = total;
+      total += frame.seconds;
+    }
+
+    let elapsed = 0;
+    let shownFrame = -1;
+    let playing = false;
+    let animationId = 0;
+    let priorTime;
+    let displayedSecond = -1;
+
+    function timeLabel(seconds) {
+      const whole = Math.floor(seconds);
+      return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
+    }
+
+    function frameAt(seconds) {
+      const after = playlist.findIndex(frame => frame.start > seconds);
+      return after < 0 ? playlist.length - 1 : after - 1;
+    }
+
+    function setQuestion(index) {
+      const question = questions[index];
+      byId('q-title').textContent = question.title;
+      byId('q-context').textContent = question.context;
+      byId('q-question').textContent = question.ask;
+      byId('q-decision').textContent = question.decision;
+      questionButtons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
+    }
+
+    function showFrame(index) {
+      const frame = playlist[index];
+      const changedChapter = frame.chapter !== playlist[shownFrame]?.chapter;
+      if (changedChapter) {
+        scenes.forEach((scene, position) => {
+          scene.hidden = position !== frame.chapter;
+          scene.classList.toggle('enter', position === frame.chapter);
+        });
+        chapters.forEach((button, position) => {
+          if (position === frame.chapter) button.setAttribute('aria-current', 'step');
+          else button.removeAttribute('aria-current');
+        });
+      }
+      if (frame.chapter === 4) setQuestion(frame.question);
+      const questionLabel = frame.chapter === 4 ? ` · ${frame.question + 1}/${questions.length}` : '';
+      byId('caption').textContent = frame.caption;
+      byId('current-label').textContent = `${frame.chapter + 1} de ${scenes.length} · ${chapterNames[frame.chapter]}${questionLabel}`;
+      byId('previous').disabled = index === 0;
+      byId('next').disabled = index === playlist.length - 1;
+      shownFrame = index;
+    }
+
+    function updateProgress(seconds) {
+      elapsed = Math.max(0, Math.min(total, seconds));
+      const index = frameAt(elapsed);
+      if (shownFrame !== index) showFrame(index);
+      range.value = elapsed;
+      const wholeSecond = Math.floor(elapsed);
+      if (wholeSecond !== displayedSecond) {
+        displayedSecond = wholeSecond;
+        byId('current-time').textContent = timeLabel(elapsed);
+        range.setAttribute('aria-valuetext', `${timeLabel(elapsed)} de ${timeLabel(total)}`);
+      }
+    }
+
+    function updatePlayButton() {
+      byId('play-symbol').textContent = playing ? 'Ⅱ' : '▶';
+      byId('play-label').textContent = playing ? 'Pausar' : elapsed >= total ? 'Repetir' : 'Reproducir';
+    }
+
+    function pause() {
+      playing = false;
+      window.cancelAnimationFrame(animationId);
+      priorTime = undefined;
+      updatePlayButton();
+    }
+
+    function animate(now) {
+      if (!playing) return;
+      if (priorTime !== undefined) updateProgress(elapsed + (now - priorTime) / 1000);
+      priorTime = now;
+      if (elapsed >= total) pause();
+      else animationId = window.requestAnimationFrame(animate);
+    }
+
+    function togglePlay() {
+      if (playing) {
+        pause();
+        return;
+      }
+      if (elapsed >= total) updateProgress(0);
+      playing = true;
+      updatePlayButton();
+      animationId = window.requestAnimationFrame(animate);
+    }
+
+    function selectFrame(index) {
+      const frame = playlist[index];
+      if (!frame) return;
+      pause();
+      updateProgress(frame.start);
+      updatePlayButton();
+    }
+
+    play.addEventListener('click', togglePlay);
+    byId('previous').addEventListener('click', () => selectFrame(shownFrame - 1));
+    byId('next').addEventListener('click', () => selectFrame(shownFrame + 1));
+    range.addEventListener('input', () => {
+      const seconds = Number(range.value);
+      pause();
+      updateProgress(seconds);
+      updatePlayButton();
+    });
+    chapters.forEach((button, index) => {
+      button.addEventListener('click', () => selectFrame(playlist.findIndex(frame => frame.chapter === index)));
+    });
+    questionButtons.forEach((button, index) => {
+      button.addEventListener('click', () => selectFrame(playlist.findIndex(frame => frame.question === index)));
+    });
+    const answers = [...document.querySelectorAll('[data-answer]')];
+    answers.forEach(button => button.addEventListener('click', () => {
+      pause();
+      answers.forEach(answer => answer.setAttribute('aria-pressed', String(answer === button)));
+      byId('feedback').textContent = button.dataset.answer === '1'
+        ? 'Exacto. Las dos líneas forman el mismo asiento.'
+        : 'Contaste las dos líneas. Ambas pertenecen al documento 125, así que juntas forman un asiento.';
+    }));
+    document.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest?.('button, input, a, textarea, select')) return;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        selectFrame(shownFrame + (event.key === 'ArrowRight' ? 1 : -1));
+      } else if (event.code === 'Space') {
+        event.preventDefault();
+        togglePlay();
+      }
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && playing) pause();
+    });
+
+    byId('duration').textContent = timeLabel(total);
+    range.max = total;
+    updateProgress(0);
+  })();
+</script>
+</body>
+</html>

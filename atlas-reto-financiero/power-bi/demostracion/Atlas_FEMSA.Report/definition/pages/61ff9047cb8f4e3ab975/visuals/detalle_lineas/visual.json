@@ -1,0 +1,237 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "detalle_lineas",
+  "position": {
+    "x": 35,
+    "y": 289,
+    "width": 1190,
+    "height": 207,
+    "z": 26000,
+    "tabOrder": 26000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lineas"
+                    }
+                  },
+                  "Property": "asiento_id"
+                }
+              },
+              "queryRef": "Lineas.asiento_id",
+              "nativeQueryRef": "asiento_id",
+              "displayName": "Asiento"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lineas"
+                    }
+                  },
+                  "Property": "linea"
+                }
+              },
+              "queryRef": "Lineas.linea",
+              "nativeQueryRef": "linea",
+              "displayName": "N.º línea"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lineas"
+                    }
+                  },
+                  "Property": "cuenta"
+                }
+              },
+              "queryRef": "Lineas.cuenta",
+              "nativeQueryRef": "cuenta",
+              "displayName": "Cuenta"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lineas"
+                    }
+                  },
+                  "Property": "familia"
+                }
+              },
+              "queryRef": "Lineas.familia",
+              "nativeQueryRef": "familia",
+              "displayName": "Familia"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lineas"
+                    }
+                  },
+                  "Property": "lado"
+                }
+              },
+              "queryRef": "Lineas.lado",
+              "nativeQueryRef": "lado",
+              "displayName": "Debe / haber"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lineas"
+                    }
+                  },
+                  "Property": "moneda"
+                }
+              },
+              "queryRef": "Lineas.moneda",
+              "nativeQueryRef": "moneda",
+              "displayName": "Moneda"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lineas"
+                    }
+                  },
+                  "Property": "importe"
+                }
+              },
+              "queryRef": "Lineas.importe",
+              "nativeQueryRef": "importe",
+              "displayName": "Importe"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lineas"
+                    }
+                  },
+                  "Property": "prefijo"
+                }
+              },
+              "queryRef": "Lineas.prefijo",
+              "nativeQueryRef": "prefijo",
+              "displayName": "Prefijo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lineas"
+                    }
+                  },
+                  "Property": "origen_prueba"
+                }
+              },
+              "queryRef": "Lineas.origen_prueba",
+              "nativeQueryRef": "origen_prueba",
+              "displayName": "Marcador FAR (demo)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Líneas originales del asiento'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#132C31'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
