@@ -1,0 +1,192 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "lista_asientos",
+  "position": {
+    "x": 35,
+    "y": 276,
+    "width": 1190,
+    "height": 190,
+    "z": 17000,
+    "tabOrder": 17000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Asientos"
+                    }
+                  },
+                  "Property": "asiento_id"
+                }
+              },
+              "queryRef": "Asientos.asiento_id",
+              "nativeQueryRef": "asiento_id",
+              "displayName": "Asiento"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Asientos"
+                    }
+                  },
+                  "Property": "fecha_contable"
+                }
+              },
+              "queryRef": "Asientos.fecha_contable",
+              "nativeQueryRef": "fecha_contable",
+              "displayName": "Fecha contable"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Asientos"
+                    }
+                  },
+                  "Property": "origen_far_demo"
+                }
+              },
+              "queryRef": "Asientos.origen_far_demo",
+              "nativeQueryRef": "origen_far_demo",
+              "displayName": "Origen FAR (demo)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Asientos"
+                    }
+                  },
+                  "Property": "reglas_con_coincidencia"
+                }
+              },
+              "queryRef": "Asientos.reglas_con_coincidencia",
+              "nativeQueryRef": "reglas_con_coincidencia",
+              "displayName": "Avisos"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Asientos"
+                    }
+                  },
+                  "Property": "reglas_no_evaluables"
+                }
+              },
+              "queryRef": "Asientos.reglas_no_evaluables",
+              "nativeQueryRef": "reglas_no_evaluables",
+              "displayName": "Reglas pendientes"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Asientos"
+                    }
+                  },
+                  "Property": "importe_objetivo_demo"
+                }
+              },
+              "queryRef": "Asientos.importe_objetivo_demo",
+              "nativeQueryRef": "importe_objetivo_demo",
+              "displayName": "Importe objetivo (MXN)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Asientos disponibles'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#132C31'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

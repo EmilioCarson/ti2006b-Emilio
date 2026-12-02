@@ -1,0 +1,1822 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Asientos\",\"Evaluaciones\",\"Lineas\",\"ColaRevision\",\"Contrapartes\",\"Relaciones\",\"Senales\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\",\"DaxQueryView_Desktop\"]"
+      }
+    ],
+    "culture": "es-MX",
+    "cultures": [
+      {
+        "name": "es-MX",
+        "linguisticMetadata": {
+          "content": {
+            "Entities": {
+              "asientos.asiento_id": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Asientos",
+                    "ConceptualProperty": "asiento_id"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Asiento": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "asientos.fecha_contable": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Asientos",
+                    "ConceptualProperty": "fecha_contable"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Fecha contable": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "asientos.importe_objetivo_demo": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Asientos",
+                    "ConceptualProperty": "importe_objetivo_demo"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Importe objetivo (MXN)": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "asientos.origen_far_demo": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Asientos",
+                    "ConceptualProperty": "origen_far_demo"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Origen FAR": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "asientos.reglas_con_coincidencia": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Asientos",
+                    "ConceptualProperty": "reglas_con_coincidencia"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Avisos": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "asientos.reglas_no_evaluables": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Asientos",
+                    "ConceptualProperty": "reglas_no_evaluables"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Reglas pendientes": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "asientos.sociedad": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Asientos",
+                    "ConceptualProperty": "sociedad"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Sociedad": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "colarevision.asiento_id": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "ColaRevision",
+                    "ConceptualProperty": "asiento_id"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Asiento": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "colarevision.asientos_en_revisión": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "ColaRevision",
+                    "ConceptualProperty": "Asientos en revisión"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Asientos en revisión": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "colarevision.fecha_contable": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "ColaRevision",
+                    "ConceptualProperty": "fecha_contable"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Fecha contable": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "colarevision.importe_asiento": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "ColaRevision",
+                    "ConceptualProperty": "importe_asiento"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Importe del asiento": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "colarevision.moneda": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "ColaRevision",
+                    "ConceptualProperty": "moneda"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Moneda": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "colarevision.monto_atipico": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "ColaRevision",
+                    "ConceptualProperty": "monto_atipico"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Monto atípico": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "colarevision.prioridad_alta": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "ColaRevision",
+                    "ConceptualProperty": "Prioridad alta"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Prioridad alta": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "colarevision.prioridad_propuesta": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "ColaRevision",
+                    "ConceptualProperty": "prioridad_propuesta"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Prioridad": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "colarevision.reglas_con_coincidencia": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "ColaRevision",
+                    "ConceptualProperty": "reglas_con_coincidencia"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Reglas": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "colarevision.relacion_inusual": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "ColaRevision",
+                    "ConceptualProperty": "relacion_inusual"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Relación inusual": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "colarevision.sociedad": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "ColaRevision",
+                    "ConceptualProperty": "sociedad"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Sociedad": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "evaluaciones.asiento_id": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Evaluaciones",
+                    "ConceptualProperty": "asiento_id"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Asiento": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "evaluaciones.estado_evaluacion": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Evaluaciones",
+                    "ConceptualProperty": "estado_evaluacion"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Resultado": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "evaluaciones.pares_regla_candidatos": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Evaluaciones",
+                    "ConceptualProperty": "pares_regla_candidatos"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Pares candidatos": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "evaluaciones.razon_evaluacion": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Evaluaciones",
+                    "ConceptualProperty": "razon_evaluacion"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Motivo": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "evaluaciones.regla_id": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Evaluaciones",
+                    "ConceptualProperty": "regla_id"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Regla": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "evaluaciones.version_regla": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Evaluaciones",
+                    "ConceptualProperty": "version_regla"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Versión": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "lineas.asiento_id": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Lineas",
+                    "ConceptualProperty": "asiento_id"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Asiento": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "lineas.cuenta": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Lineas",
+                    "ConceptualProperty": "cuenta"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Cuenta": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "lineas.familia": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Lineas",
+                    "ConceptualProperty": "familia"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Familia": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "lineas.importe": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Lineas",
+                    "ConceptualProperty": "importe"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Importe": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "lineas.lado": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Lineas",
+                    "ConceptualProperty": "lado"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Debe / haber": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "lineas.linea": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Lineas",
+                    "ConceptualProperty": "linea"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "N.º línea": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "lineas.moneda": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Lineas",
+                    "ConceptualProperty": "moneda"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Moneda": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "lineas.origen_prueba": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Lineas",
+                    "ConceptualProperty": "origen_prueba"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Marcador FAR (demo)": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "lineas.prefijo": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Lineas",
+                    "ConceptualProperty": "prefijo"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Prefijo": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              }
+            },
+            "Language": "en-US",
+            "Version": "2.0.0"
+          },
+          "contentType": "json"
+        }
+      }
+    ],
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "relationships": [
+      {
+        "name": "d8f28a49-38b3-4844-9053-ce30b1fbb9ce",
+        "fromColumn": "asiento_id",
+        "fromTable": "Evaluaciones",
+        "toColumn": "asiento_id",
+        "toTable": "Asientos"
+      },
+      {
+        "name": "87fcdec5-dd13-4e23-83f5-00acf8a798e4",
+        "fromColumn": "asiento_id",
+        "fromTable": "Lineas",
+        "toColumn": "asiento_id",
+        "toTable": "Asientos"
+      },
+      {
+        "name": "89d19208-a18a-5b78-929d-2285e0234ec4",
+        "crossFilteringBehavior": "bothDirections",
+        "fromColumn": "asiento_id",
+        "fromTable": "ColaRevision",
+        "toColumn": "asiento_id",
+        "toTable": "Asientos"
+      },
+      {
+        "name": "34782e03-ffc8-5c90-846b-6e956c6b5f42",
+        "crossFilteringBehavior": "bothDirections",
+        "fromColumn": "asiento_id",
+        "fromTable": "Contrapartes",
+        "toColumn": "asiento_id",
+        "toTable": "Asientos"
+      }
+    ],
+    "sourceQueryCulture": "es-MX",
+    "tables": [
+      {
+        "name": "Asientos",
+        "columns": [
+          {
+            "name": "asiento_id",
+            "dataType": "string",
+            "description": "Asiento",
+            "lineageTag": "5200688b-ea10-4ab7-be56-567e228241c1",
+            "sourceColumn": "asiento_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sociedad",
+            "dataType": "string",
+            "description": "Sociedad",
+            "lineageTag": "e224d1c5-8661-4d6b-8178-dd842463c639",
+            "sourceColumn": "sociedad",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ejercicio",
+            "dataType": "int64",
+            "description": "Ejercicio",
+            "lineageTag": "ca46b36d-d149-4150-8747-dd664fe6b626",
+            "sourceColumn": "ejercicio",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "documento",
+            "dataType": "string",
+            "description": "Documento",
+            "lineageTag": "d63cdb5d-6ba7-4776-9730-761aa82b1e47",
+            "sourceColumn": "documento",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fecha_contable",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "description": "Fecha contable",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "214bb69d-825f-40af-aabd-48d68989aeb2",
+            "sourceColumn": "fecha_contable",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "moneda",
+            "dataType": "string",
+            "description": "Moneda",
+            "lineageTag": "b17588be-754c-45c4-bee2-4a431331b258",
+            "sourceColumn": "moneda",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "lineas_en_asiento",
+            "dataType": "int64",
+            "description": "Líneas",
+            "lineageTag": "19257049-28db-4daf-9d41-9cc554654d14",
+            "sourceColumn": "lineas_en_asiento",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "saldo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "double",
+            "description": "Saldo",
+            "formatString": "#,0.00",
+            "lineageTag": "af537db8-8bab-4528-bccf-fe09d28e515a",
+            "sourceColumn": "saldo",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "problema_datos",
+            "dataType": "string",
+            "description": "Control de calidad",
+            "lineageTag": "71004c65-039b-48bf-9d9a-53c3e837acf8",
+            "sourceColumn": "problema_datos",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "origen_far_demo",
+            "dataType": "string",
+            "description": "Origen FAR (demo)",
+            "lineageTag": "c94bedb0-1a5e-406d-bdb1-e24a94b73c57",
+            "sourceColumn": "origen_far_demo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "importe_objetivo_demo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "double",
+            "description": "Importe objetivo (MXN)",
+            "formatString": "#,0.00",
+            "lineageTag": "ac463410-9809-4074-88e3-17f8d4dca6ac",
+            "sourceColumn": "importe_objetivo_demo",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "contrapartes_far_demo",
+            "dataType": "int64",
+            "description": "Contrapartes",
+            "lineageTag": "319ad7b8-85f4-4975-9cc5-abf0ddfb7ca2",
+            "sourceColumn": "contrapartes_far_demo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "reglas_con_coincidencia",
+            "dataType": "int64",
+            "description": "Avisos",
+            "lineageTag": "482a95eb-4049-4d93-adf3-30e47e11fe75",
+            "sourceColumn": "reglas_con_coincidencia",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "reglas_no_evaluables",
+            "dataType": "int64",
+            "description": "Reglas pendientes",
+            "lineageTag": "742c3db1-d612-403f-88eb-d533067808a9",
+            "sourceColumn": "reglas_no_evaluables",
+            "summarizeBy": "none"
+          }
+        ],
+        "description": "Una fila por asiento. Los importes FAR de la cuenta objetivo se cuentan una sola vez.",
+        "lineageTag": "4cdd79f9-ce09-445a-9ab8-6db64d3a3457",
+        "measures": [
+          {
+            "name": "Asientos del piloto",
+            "description": "Asientos únicos dentro del corte ficticio seleccionado.",
+            "expression": "COUNTROWS(Asientos)",
+            "formatString": "#,0",
+            "lineageTag": "1e4ce20f-5f54-4d59-9b8c-a9a73bb4867b"
+          },
+          {
+            "name": "Asientos con aviso",
+            "description": "Asientos con al menos una coincidencia.",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(Asientos), Asientos[reglas_con_coincidencia] > 0), 0)",
+            "formatString": "#,0",
+            "lineageTag": "7ed57a6c-0746-438b-afcb-937d98f6b0fe"
+          },
+          {
+            "name": "Asientos no evaluables",
+            "description": "Asientos con al menos una evaluación pendiente por datos o calidad.",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(Asientos), Asientos[reglas_no_evaluables] > 0), 0)",
+            "formatString": "#,0",
+            "lineageTag": "6c3cb4d6-54ec-4480-b9fe-dad2c79f6803"
+          },
+          {
+            "name": "Cobertura completa",
+            "description": "Asientos con las cinco reglas evaluadas respecto al total seleccionado.",
+            "expression": "DIVIDE([Asientos del piloto] - [Asientos no evaluables], [Asientos del piloto])",
+            "formatString": "0.0%",
+            "lineageTag": "2642991c-83aa-462f-a925-9057d6c595e3"
+          },
+          {
+            "name": "Coincidencias por regla",
+            "description": "Asientos distintos que coincidieron con la regla seleccionada.",
+            "expression": "COALESCE(CALCULATE(DISTINCTCOUNT(Evaluaciones[asiento_id]), Evaluaciones[estado_evaluacion] = \"COINCIDENCIA\"), 0)",
+            "formatString": "#,0",
+            "lineageTag": "81eb5325-5231-4086-b301-2f7cb5731a69"
+          },
+          {
+            "name": "Líneas del asiento",
+            "description": "Cantidad de líneas del asiento seleccionado.",
+            "expression": "IF(HASONEVALUE(Asientos[asiento_id]), COUNTROWS(Lineas))",
+            "formatString": "#,0",
+            "lineageTag": "4cc42e79-cd59-49c4-96d4-95ad7ec61d23"
+          },
+          {
+            "name": "Saldo del asiento",
+            "description": "Suma con signo, visible solo al seleccionar un asiento. Importes del piloto en MXN.",
+            "expression": "IF(HASONEVALUE(Asientos[asiento_id]), SUM(Lineas[importe]))",
+            "formatString": "#,0.00",
+            "lineageTag": "4f683c61-0cf8-40f4-980b-477fb2fe0758"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Asientos",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Archivo = Csv.Document(File.Contents(Text.TrimEnd(RutaTablasAtlas, {\"\\\", \"/\"}) & \"\\asientos.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Datos = Table.PromoteHeaders(Archivo, [PromoteAllScalars = true]),",
+                "    Campos = {{\"asiento_id\", type text}, {\"sociedad\", type text}, {\"ejercicio\", Int64.Type}, {\"documento\", type text}, {\"fecha_contable\", type date}, {\"moneda\", type text}, {\"lineas_en_asiento\", Int64.Type}, {\"saldo\", type number}, {\"problema_datos\", type text}, {\"origen_far_demo\", type text}, {\"importe_objetivo_demo\", type number}, {\"contrapartes_far_demo\", Int64.Type}, {\"reglas_con_coincidencia\", Int64.Type}, {\"reglas_no_evaluables\", Int64.Type}},",
+                "    Columnas = Table.SelectColumns(Datos, List.Transform(Campos, each _{0})),",
+                "    Faltantes = Table.ReplaceValue(Columnas, \"null\", null, Replacer.ReplaceValue, {\"problema_datos\", \"importe_objetivo_demo\", \"contrapartes_far_demo\"}),",
+                "    Resultado = Table.TransformColumnTypes(Faltantes, Campos, \"en-US\")",
+                "in",
+                "    Resultado"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Evaluaciones",
+        "columns": [
+          {
+            "name": "asiento_id",
+            "dataType": "string",
+            "description": "Asiento",
+            "lineageTag": "f85ac1d7-38ba-4286-add8-6cae15a0f2f6",
+            "sourceColumn": "asiento_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sociedad",
+            "dataType": "string",
+            "description": "Sociedad",
+            "lineageTag": "fbfdf68a-e1bd-4d2d-bcee-9b997c440d31",
+            "sourceColumn": "sociedad",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ejercicio",
+            "dataType": "int64",
+            "description": "Ejercicio",
+            "lineageTag": "73fd0f2d-f29f-4f02-a602-1371841cb104",
+            "sourceColumn": "ejercicio",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "documento",
+            "dataType": "string",
+            "description": "Documento",
+            "lineageTag": "afff8524-86e9-4c50-9487-6b67daf0c561",
+            "sourceColumn": "documento",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fecha_contable",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "description": "Fecha contable",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "5fb17907-d791-48d1-93b7-d4893a7220dd",
+            "sourceColumn": "fecha_contable",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "regla_id",
+            "dataType": "string",
+            "description": "Regla",
+            "lineageTag": "a2019b55-fb70-4881-8279-018dcdc5ccf1",
+            "sourceColumn": "regla_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "version_regla",
+            "dataType": "int64",
+            "description": "Versión",
+            "lineageTag": "745f24ac-ecb7-4d48-b497-393e474ed976",
+            "sourceColumn": "version_regla",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "estado_evaluacion",
+            "dataType": "string",
+            "description": "Resultado",
+            "lineageTag": "faa1ffa3-f021-4d71-8db9-bcc0ec0b8b41",
+            "sourceColumn": "estado_evaluacion",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "razon_evaluacion",
+            "dataType": "string",
+            "description": "Motivo",
+            "lineageTag": "2299c506-875e-49eb-ac15-6faf06969e91",
+            "sourceColumn": "razon_evaluacion",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pares_regla_candidatos",
+            "dataType": "int64",
+            "description": "Pares candidatos",
+            "lineageTag": "7bd97ab4-1ba9-4fee-8901-cd4a7a509f4e",
+            "sourceColumn": "pares_regla_candidatos",
+            "summarizeBy": "none"
+          }
+        ],
+        "description": "Una fila por asiento y regla vigente. NO_EVALUABLE permanece en el denominador.",
+        "lineageTag": "abf27730-b51c-489b-8471-e645a3e6dea3",
+        "partitions": [
+          {
+            "name": "Evaluaciones",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Archivo = Csv.Document(File.Contents(Text.TrimEnd(RutaTablasAtlas, {\"\\\", \"/\"}) & \"\\evaluaciones.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Datos = Table.PromoteHeaders(Archivo, [PromoteAllScalars = true]),",
+                "    Campos = {{\"asiento_id\", type text}, {\"sociedad\", type text}, {\"ejercicio\", Int64.Type}, {\"documento\", type text}, {\"fecha_contable\", type date}, {\"regla_id\", type text}, {\"version_regla\", Int64.Type}, {\"estado_evaluacion\", type text}, {\"razon_evaluacion\", type text}, {\"pares_regla_candidatos\", Int64.Type}},",
+                "    Columnas = Table.SelectColumns(Datos, List.Transform(Campos, each _{0})),",
+                "    Faltantes = Table.ReplaceValue(Columnas, \"null\", null, Replacer.ReplaceValue, {\"pares_regla_candidatos\"}),",
+                "    Resultado = Table.TransformColumnTypes(Faltantes, Campos, \"en-US\")",
+                "in",
+                "    Resultado"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Lineas",
+        "columns": [
+          {
+            "name": "asiento_id",
+            "dataType": "string",
+            "description": "Asiento",
+            "lineageTag": "50c4924c-fab2-4ab5-9d8c-22d1446be8bd",
+            "sourceColumn": "asiento_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sociedad",
+            "dataType": "string",
+            "description": "Sociedad",
+            "lineageTag": "6dae3c78-2cac-422c-8aec-20d260a7bdc0",
+            "sourceColumn": "sociedad",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ejercicio",
+            "dataType": "int64",
+            "description": "Ejercicio",
+            "lineageTag": "1c8672ba-c430-4beb-a22e-4e9b9bf181ce",
+            "sourceColumn": "ejercicio",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "documento",
+            "dataType": "string",
+            "description": "Documento",
+            "lineageTag": "a5e86e3b-ff93-4028-9a66-8c7f8377dd7d",
+            "sourceColumn": "documento",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fecha_contable",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "description": "Fecha contable",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "c3ce17ea-26c8-4e3b-9904-c499cbd355b0",
+            "sourceColumn": "fecha_contable",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "linea",
+            "dataType": "int64",
+            "description": "N.º línea",
+            "lineageTag": "30def3cc-fd58-4ce5-a500-f29b697a7d60",
+            "sourceColumn": "linea",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cuenta",
+            "dataType": "string",
+            "description": "Cuenta",
+            "lineageTag": "d93bff68-c975-4388-a113-18a7f8f1e0af",
+            "sourceColumn": "cuenta",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "familia",
+            "dataType": "string",
+            "description": "Familia",
+            "lineageTag": "43c04662-425f-48d1-88f7-fcba094f0432",
+            "sourceColumn": "familia",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "moneda",
+            "dataType": "string",
+            "description": "Moneda",
+            "lineageTag": "89925c0f-fa12-41ac-8380-9c20392c5fbe",
+            "sourceColumn": "moneda",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "lado",
+            "dataType": "string",
+            "description": "Debe / haber",
+            "lineageTag": "02d4aaf1-ef18-4b60-b589-14943d1dc07d",
+            "sourceColumn": "lado",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "importe",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "double",
+            "description": "Importe",
+            "formatString": "#,0.00",
+            "lineageTag": "807b24a7-4b57-4ef3-b165-480dbae32433",
+            "sourceColumn": "importe",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "prefijo",
+            "dataType": "string",
+            "description": "Prefijo",
+            "lineageTag": "98a884b6-c213-45c2-8152-2479a55663ba",
+            "sourceColumn": "prefijo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "origen_prueba",
+            "dataType": "string",
+            "description": "Marcador FAR (demo)",
+            "lineageTag": "753f88e1-6541-4868-b35d-4e9251300755",
+            "sourceColumn": "origen_prueba",
+            "summarizeBy": "none"
+          }
+        ],
+        "description": "Una fila por línea original. S representa debe y H haber en este piloto.",
+        "lineageTag": "57e6bd59-f192-4522-aea8-54970e43f3f0",
+        "partitions": [
+          {
+            "name": "Lineas",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Archivo = Csv.Document(File.Contents(Text.TrimEnd(RutaTablasAtlas, {\"\\\", \"/\"}) & \"\\lineas.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Datos = Table.PromoteHeaders(Archivo, [PromoteAllScalars = true]),",
+                "    Campos = {{\"asiento_id\", type text}, {\"sociedad\", type text}, {\"ejercicio\", Int64.Type}, {\"documento\", type text}, {\"fecha_contable\", type date}, {\"linea\", Int64.Type}, {\"cuenta\", type text}, {\"familia\", type text}, {\"moneda\", type text}, {\"lado\", type text}, {\"importe\", type number}, {\"prefijo\", type text}, {\"origen_prueba\", type text}},",
+                "    Columnas = Table.SelectColumns(Datos, List.Transform(Campos, each _{0})),",
+                "    Faltantes = Table.ReplaceValue(Columnas, \"null\", null, Replacer.ReplaceValue, {\"familia\", \"origen_prueba\"}),",
+                "    Resultado = Table.TransformColumnTypes(Faltantes, Campos, \"en-US\")",
+                "in",
+                "    Resultado"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "ColaRevision",
+        "columns": [
+          {
+            "name": "asiento_id",
+            "dataType": "string",
+            "lineageTag": "9762ec39-4933-42ad-b54d-e57e9bca6c69",
+            "sourceColumn": "asiento_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sociedad",
+            "dataType": "string",
+            "lineageTag": "84921c5b-b0a7-4cd2-abc9-43317178bb0e",
+            "sourceColumn": "sociedad",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fecha_contable",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd/MM/yyyy",
+            "lineageTag": "3c2311bf-bab0-452a-88b8-2d9be54be4e2",
+            "sourceColumn": "fecha_contable",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "moneda",
+            "dataType": "string",
+            "lineageTag": "08614a35-e7de-49fa-b01e-58bfb516850b",
+            "sourceColumn": "moneda",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "importe_asiento",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "909ecb57-50c7-4e32-9768-d19a144ca0cd",
+            "sourceColumn": "importe_asiento",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "reglas_con_coincidencia",
+            "dataType": "int64",
+            "lineageTag": "02c34cd2-cd62-4773-b397-962f45a642d4",
+            "sourceColumn": "reglas_con_coincidencia",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "monto_atipico",
+            "dataType": "boolean",
+            "lineageTag": "92d6a9c2-f737-431e-a312-1c6693096422",
+            "sourceColumn": "monto_atipico",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "monto_atipico_alto",
+            "dataType": "boolean",
+            "lineageTag": "4f2986f5-b65e-42e7-b7af-dabeb2e7f5ca",
+            "sourceColumn": "monto_atipico_alto",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cola_superior",
+            "dataType": "boolean",
+            "lineageTag": "7fba05cf-d223-4a30-ace6-524d63895eed",
+            "sourceColumn": "cola_superior",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "relacion_inusual",
+            "dataType": "boolean",
+            "lineageTag": "eb898647-6725-451c-b0d3-ef0399595139",
+            "sourceColumn": "relacion_inusual",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "prioridad_propuesta",
+            "dataType": "string",
+            "lineageTag": "617b583e-92f7-46f3-b7ff-d5b16b762cd0",
+            "sourceColumn": "prioridad_propuesta",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "87924452-7cf2-4665-bcb6-d04995bf9f62",
+        "measures": [
+          {
+            "name": "Asientos en revisión",
+            "expression": "COALESCE(COUNTROWS('ColaRevision'), 0)",
+            "formatString": "#,0",
+            "lineageTag": "a81ebdcb-5290-4d29-b8ff-efa797c260fc"
+          },
+          {
+            "name": "Prioridad alta",
+            "expression": "COALESCE(CALCULATE(COUNTROWS('ColaRevision'), 'ColaRevision'[prioridad_propuesta] = \"PRIORITARIA\"), 0)",
+            "formatString": "#,0",
+            "lineageTag": "5e79f88e-bdf8-418a-85e4-679108db3055"
+          },
+          {
+            "name": "Motivo de revisión",
+            "expression": [
+              "VAR Coincidencias = COUNTROWS('ColaRevision')",
+              "VAR Motivos = UNION(",
+              "    ROW(\"Motivo\", \"Regla contable\", \"Aplica\", SELECTEDVALUE('ColaRevision'[reglas_con_coincidencia], 0) > 0),",
+              "    ROW(\"Motivo\", \"Monto atípico\", \"Aplica\", SELECTEDVALUE('ColaRevision'[monto_atipico], FALSE())),",
+              "    ROW(\"Motivo\", \"Monto en cola superior\", \"Aplica\", SELECTEDVALUE('ColaRevision'[cola_superior], FALSE())),",
+              "    ROW(\"Motivo\", \"Relación inusual\", \"Aplica\", SELECTEDVALUE('ColaRevision'[relacion_inusual], FALSE()))",
+              ")",
+              "RETURN IF(Coincidencias = 1, CONCATENATEX(FILTER(Motivos, [Aplica]), [Motivo], \" · \"))"
+            ],
+            "lineageTag": "67b8ab84-ccaa-45d6-92fd-33e11599624a"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "ColaRevision",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Archivo = Csv.Document(File.Contents(Text.TrimEnd(RutaTablasAtlas, {\"\\\", \"/\"}) & \"\\cola_revision.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Datos = Table.PromoteHeaders(Archivo, [PromoteAllScalars = true]),",
+                "    Campos = {{\"asiento_id\", type text}, {\"sociedad\", type text}, {\"fecha_contable\", type date}, {\"moneda\", type text}, {\"importe_asiento\", type number}, {\"reglas_con_coincidencia\", Int64.Type}, {\"monto_atipico\", type logical}, {\"monto_atipico_alto\", type logical}, {\"cola_superior\", type logical}, {\"relacion_inusual\", type logical}, {\"prioridad_propuesta\", type text}},",
+                "    Columnas = Table.SelectColumns(Datos, List.Transform(Campos, each _{0})),",
+                "    Resultado = Table.TransformColumnTypes(Columnas, Campos, \"en-US\")",
+                "in",
+                "    Resultado"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Contrapartes",
+        "columns": [
+          {
+            "name": "asiento_id",
+            "dataType": "string",
+            "lineageTag": "21a736bc-4f4f-4fee-92a5-d9c891bd090f",
+            "sourceColumn": "asiento_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sociedad",
+            "dataType": "string",
+            "lineageTag": "cace43d6-0dff-4364-ba06-6bd7c3095577",
+            "sourceColumn": "sociedad",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fecha_contable",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd/MM/yyyy",
+            "lineageTag": "bfc142a8-9024-44db-89f6-8ae5e546cf0a",
+            "sourceColumn": "fecha_contable",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "moneda",
+            "dataType": "string",
+            "lineageTag": "f398baf2-ae69-4cf1-982f-835a5b2a69c6",
+            "sourceColumn": "moneda",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "prioridad_propuesta",
+            "dataType": "string",
+            "lineageTag": "89a6c2fe-8f3b-4631-8e38-6299874cba58",
+            "sourceColumn": "prioridad_propuesta",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "prefijo_abono",
+            "dataType": "string",
+            "lineageTag": "55fd4246-d18d-4a03-b8d2-c787528ae4bb",
+            "sourceColumn": "prefijo_abono",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "familia_abono",
+            "dataType": "string",
+            "lineageTag": "eac686ca-a450-47ba-bd2d-672d06a08a94",
+            "sourceColumn": "familia_abono",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "familia_cargo",
+            "dataType": "string",
+            "lineageTag": "1f52e5cb-3e9d-46d6-b899-85471ad76d89",
+            "sourceColumn": "familia_cargo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "estado_recurrencia",
+            "dataType": "string",
+            "lineageTag": "875cbb9f-7f53-490c-bd23-d5124a85d512",
+            "sourceColumn": "estado_recurrencia",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "estado_iqr",
+            "dataType": "string",
+            "lineageTag": "79c7039a-1a05-4f02-b5d6-79314e4ce568",
+            "sourceColumn": "estado_iqr",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "estado_ecdf",
+            "dataType": "string",
+            "lineageTag": "1a06ddf6-6856-480b-ba08-117f7335d0ef",
+            "sourceColumn": "estado_ecdf",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "2a9c03f5-fbe3-4b89-91fd-609343ad672a",
+        "measures": [
+          {
+            "name": "Asientos por prefijo",
+            "expression": "DISTINCTCOUNT('Contrapartes'[asiento_id])",
+            "formatString": "#,0",
+            "lineageTag": "935aa503-4451-4bef-a6fd-4fcf9a4806e8"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Contrapartes",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Archivo = Csv.Document(File.Contents(Text.TrimEnd(RutaTablasAtlas, {\"\\\", \"/\"}) & \"\\contrapartes.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Encabezados = Table.PromoteHeaders(Archivo, [PromoteAllScalars = true]),",
+                "    Datos = Table.TransformColumnTypes(Encabezados, {{\"asiento_id\", type text}, {\"sociedad\", type text}, {\"fecha_contable\", type date}, {\"moneda\", type text}, {\"prioridad_propuesta\", type text}, {\"prefijo_abono\", type text}, {\"familia_abono\", type text}, {\"familia_cargo\", type text}, {\"estado_recurrencia\", type text}, {\"estado_iqr\", type text}, {\"estado_ecdf\", type text}}, \"en-US\")",
+                "in",
+                "    Datos"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Relaciones",
+        "columns": [
+          {
+            "name": "sociedad",
+            "dataType": "string",
+            "lineageTag": "5df6ef38-1301-4ddf-9e58-a91fe91e1f34",
+            "sourceColumn": "sociedad",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "moneda",
+            "dataType": "string",
+            "lineageTag": "139613b9-3c4e-4537-a6c8-b0be4996aca4",
+            "sourceColumn": "moneda",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "familia_cargo",
+            "dataType": "string",
+            "lineageTag": "090a1cc2-fd4d-49ee-a7f5-d27588291719",
+            "sourceColumn": "familia_cargo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "familia_abono",
+            "dataType": "string",
+            "lineageTag": "60503ac5-fcc9-4c23-9e38-fbdd22181752",
+            "sourceColumn": "familia_abono",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "asientos_par_revision",
+            "dataType": "int64",
+            "lineageTag": "91b1cfc5-7b53-44eb-b89e-afe39bf17f0a",
+            "sourceColumn": "asientos_par_revision",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "asientos_par_base",
+            "dataType": "int64",
+            "lineageTag": "f704bed6-ef7e-4c3e-bd35-ea123f5d4d3a",
+            "sourceColumn": "asientos_par_base",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "asientos_con_cargo_base",
+            "dataType": "int64",
+            "lineageTag": "20e629d8-dae2-48c0-8440-ac2f4baefb3e",
+            "sourceColumn": "asientos_con_cargo_base",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "estado_recurrencia",
+            "dataType": "string",
+            "lineageTag": "e392790b-aee7-4f08-8495-b87ae2bd5e7c",
+            "sourceColumn": "estado_recurrencia",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "f4c1d334-5346-4c6b-a324-3cb862ab6762",
+        "measures": [
+          {
+            "name": "Asientos del par",
+            "expression": "SUM('Relaciones'[asientos_par_revision])",
+            "formatString": "#,0",
+            "lineageTag": "92ce0884-9a6e-44d1-b092-b3ae603e4d2c"
+          },
+          {
+            "name": "Red contable SVG",
+            "dataCategory": "ImageUrl",
+            "expression": [
+              "VAR Pairs =",
+              "    ADDCOLUMNS(",
+              "        SUMMARIZE('Relaciones', 'Relaciones'[familia_cargo], 'Relaciones'[familia_abono]),",
+              "        \"@Count\", CALCULATE(SUM('Relaciones'[asientos_par_revision]))",
+              "    )",
+              "VAR Edges = TOPN(12, Pairs, [@Count], DESC, 'Relaciones'[familia_cargo], ASC, 'Relaciones'[familia_abono], ASC)",
+              "VAR LeftNodes = DISTINCT(SELECTCOLUMNS(Edges, \"@Name\", 'Relaciones'[familia_cargo]))",
+              "VAR RightNodes = DISTINCT(SELECTCOLUMNS(Edges, \"@Name\", 'Relaciones'[familia_abono]))",
+              "VAR Peak = MAXX(Edges, [@Count])",
+              "VAR LeftStep = DIVIDE(238, MAX(1, COUNTROWS(LeftNodes) - 1))",
+              "VAR RightStep = DIVIDE(238, MAX(1, COUNTROWS(RightNodes) - 1))",
+              "VAR Curves =",
+              "    CONCATENATEX(",
+              "        Edges,",
+              "        VAR LeftName = 'Relaciones'[familia_cargo]",
+              "        VAR RightName = 'Relaciones'[familia_abono]",
+              "        VAR FromY = FORMAT(58 + LeftStep * COUNTROWS(FILTER(LeftNodes, [@Name] < LeftName)), \"0\", \"en-US\")",
+              "        VAR ToY = FORMAT(58 + RightStep * COUNTROWS(FILTER(RightNodes, [@Name] < RightName)), \"0\", \"en-US\")",
+              "        VAR Thick = FORMAT(2 + 23 * SQRT(DIVIDE([@Count], Peak)), \"0\", \"en-US\")",
+              "        RETURN \"<path fill='none' stroke='#487E96' stroke-opacity='.44' stroke-width='\" & Thick &",
+              "            \"' d='M144 \" & FromY & \" C260 \" & FromY & \" 368 \" & ToY & \" 485 \" & ToY & \"'/>\",",
+              "        \"\", [@Count], DESC",
+              "    )",
+              "VAR LeftLabels =",
+              "    CONCATENATEX(LeftNodes,",
+              "        VAR NodeLabel = [@Name]",
+              "        VAR Y = FORMAT(58 + LeftStep * COUNTROWS(FILTER(LeftNodes, [@Name] < NodeLabel)), \"0\", \"en-US\")",
+              "        RETURN \"<circle cx='144' cy='\" & Y & \"' r='4' fill='#345B70'/><text x='129' y='\" & Y &",
+              "            \"' text-anchor='end' dy='5'>\" & NodeLabel & \"</text>\", \"\")",
+              "VAR RightLabels =",
+              "    CONCATENATEX(RightNodes,",
+              "        VAR NodeLabel = [@Name]",
+              "        VAR Y = FORMAT(58 + RightStep * COUNTROWS(FILTER(RightNodes, [@Name] < NodeLabel)), \"0\", \"en-US\")",
+              "        RETURN \"<circle cx='485' cy='\" & Y & \"' r='4' fill='#345B70'/><text x='500' y='\" & Y &",
+              "            \"' dy='5'>\" & NodeLabel & \"</text>\", \"\")",
+              "VAR Body = IF(ISEMPTY(Edges),",
+              "    \"<text x='316' y='155' text-anchor='middle'>Sin relaciones con este filtro</text>\",",
+              "    Curves & LeftLabels & RightLabels)",
+              "VAR Drawing =",
+              "    \"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 636 330'>\" &",
+              "    \"<rect width='636' height='330' rx='12' fill='white'/>\" &",
+              "    \"<g font-family='Segoe UI,Arial' fill='#202A37' font-size='14' font-weight='600'>\" &",
+              "    \"<text x='129' y='25' text-anchor='end' fill='#4C5968'>DEBE</text>\" &",
+              "    \"<text x='500' y='25' fill='#4C5968'>HABER</text>\" & Body & \"</g></svg>\"",
+              "RETURN \"data:image/svg+xml;utf8,\" & SUBSTITUTE(Drawing, \"#\", \"%23\")"
+            ],
+            "lineageTag": "4b2cf667-7c52-4e8d-a325-2122e3c0c07b"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Relaciones",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Archivo = Csv.Document(File.Contents(Text.TrimEnd(RutaTablasAtlas, {\"\\\", \"/\"}) & \"\\relaciones.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Encabezados = Table.PromoteHeaders(Archivo, [PromoteAllScalars = true]),",
+                "    Datos = Table.TransformColumnTypes(Encabezados, {{\"sociedad\", type text}, {\"moneda\", type text}, {\"familia_cargo\", type text}, {\"familia_abono\", type text}, {\"asientos_par_revision\", Int64.Type}, {\"asientos_par_base\", Int64.Type}, {\"asientos_con_cargo_base\", Int64.Type}, {\"estado_recurrencia\", type text}}, \"en-US\")",
+                "in",
+                "    Datos"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Senales",
+        "columns": [
+          {
+            "name": "asiento_id",
+            "dataType": "string",
+            "lineageTag": "c4a2fa01-5579-4345-8bd5-c47a201fe783",
+            "sourceColumn": "asiento_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sociedad",
+            "dataType": "string",
+            "lineageTag": "c2db15b2-fc47-4932-a37f-5d3d7524e0c4",
+            "sourceColumn": "sociedad",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "moneda",
+            "dataType": "string",
+            "lineageTag": "ad5e4070-90aa-42f6-af36-01a1c361bd98",
+            "sourceColumn": "moneda",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "familia_cargo",
+            "dataType": "string",
+            "lineageTag": "f6071229-0bbe-40d4-9489-2a2a4c9e0147",
+            "sourceColumn": "familia_cargo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "familia_abono",
+            "dataType": "string",
+            "lineageTag": "7c1d264f-b0fd-4020-af67-4594a1836439",
+            "sourceColumn": "familia_abono",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "estado_iqr",
+            "dataType": "string",
+            "lineageTag": "38486fea-e322-45f9-ae47-c09489775998",
+            "sourceColumn": "estado_iqr",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "estado_ecdf",
+            "dataType": "string",
+            "lineageTag": "0c346d08-d316-4e83-a0cf-1c814ed920f5",
+            "sourceColumn": "estado_ecdf",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "estado_recurrencia",
+            "dataType": "string",
+            "lineageTag": "6a27a8ab-1b92-4ec8-a5d2-dd97700fb4fd",
+            "sourceColumn": "estado_recurrencia",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "soporte_historico",
+            "dataType": "int64",
+            "lineageTag": "ecd6c4a8-bbc0-4494-9da8-91903b8f201a",
+            "sourceColumn": "soporte_historico",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "limite_iqr_15",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,0.00",
+            "lineageTag": "fa0ef7ba-692c-4308-9b52-40e94476d774",
+            "sourceColumn": "limite_iqr_15",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "limite_iqr_30",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,0.00",
+            "lineageTag": "91fa1a42-b633-42fc-af46-f1a94e02c117",
+            "sourceColumn": "limite_iqr_30",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "cola_superior_ecdf",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "626c56f6-4d89-49a7-852d-468cce1707af",
+            "sourceColumn": "cola_superior_ecdf",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "importe_comparable",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,0.00",
+            "lineageTag": "947f4640-f04d-4803-9a4b-2da3162430df",
+            "sourceColumn": "importe_comparable",
+            "summarizeBy": "sum"
+          }
+        ],
+        "lineageTag": "59bcca81-5c80-4003-b177-51996784321c",
+        "measures": [
+          {
+            "name": "Con IQR evaluable",
+            "expression": "COALESCE(CALCULATE(DISTINCTCOUNT('Senales'[asiento_id]), NOT ISBLANK('Senales'[limite_iqr_15])), 0)",
+            "formatString": "#,0",
+            "lineageTag": "5af960d4-0b6e-4fdc-8307-453e505b5faa"
+          },
+          {
+            "name": "Sobre 1.5 IQR",
+            "expression": "COALESCE(CALCULATE(DISTINCTCOUNT('Senales'[asiento_id]), NOT ISBLANK('Senales'[limite_iqr_15]) && 'Senales'[importe_comparable] > 'Senales'[limite_iqr_15]), 0)",
+            "formatString": "#,0",
+            "lineageTag": "f0f0f30e-1d31-4a96-8669-01a03328df16"
+          },
+          {
+            "name": "Sobre 3 IQR",
+            "expression": "COALESCE(CALCULATE(DISTINCTCOUNT('Senales'[asiento_id]), NOT ISBLANK('Senales'[limite_iqr_30]) && 'Senales'[importe_comparable] > 'Senales'[limite_iqr_30]), 0)",
+            "formatString": "#,0",
+            "lineageTag": "ba3ef5a8-1a31-4847-a1a7-c6c9ea0fbd16"
+          },
+          {
+            "name": "Cola empírica 1 %",
+            "expression": "COALESCE(CALCULATE(DISTINCTCOUNT('Senales'[asiento_id]), NOT ISBLANK('Senales'[cola_superior_ecdf]) && 'Senales'[cola_superior_ecdf] <= 0.01), 0)",
+            "formatString": "#,0",
+            "lineageTag": "35c4b5a0-3f2c-4247-9da4-95843de1399b"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Senales",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Archivo = Csv.Document(File.Contents(Text.TrimEnd(RutaTablasAtlas, {\"\\\", \"/\"}) & \"\\senales_dashboard.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Datos = Table.PromoteHeaders(Archivo, [PromoteAllScalars=true]),",
+                "    Resultado = Table.TransformColumnTypes(Datos, {{\"asiento_id\", type text}, {\"sociedad\", type text}, {\"moneda\", type text}, {\"familia_cargo\", type text}, {\"familia_abono\", type text}, {\"estado_iqr\", type text}, {\"estado_ecdf\", type text}, {\"estado_recurrencia\", type text}, {\"soporte_historico\", Int64.Type}, {\"limite_iqr_15\", type number}, {\"limite_iqr_30\", type number}, {\"cola_superior_ecdf\", type number}, {\"importe_comparable\", type number}}, \"en-US\")",
+                "in",
+                "    Resultado"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      }
+    ],
+    "expressions": [
+      {
+        "name": "RutaTablasAtlas",
+        "kind": "m",
+        "expression": "\"C:\\Atlas\\tablas\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ]
+      }
+    ]
+  }
+}

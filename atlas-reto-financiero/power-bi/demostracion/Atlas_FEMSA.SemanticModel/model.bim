@@ -1,0 +1,427 @@
+{
+  "name": "Atlas_FEMSA",
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "es-MX",
+    "sourceQueryCulture": "es-MX",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "Asientos",
+        "description": "Una fila por asiento. Los importes FAR de la cuenta objetivo se cuentan una sola vez.",
+        "columns": [
+          {
+            "name": "asiento_id",
+            "dataType": "string",
+            "sourceColumn": "asiento_id",
+            "summarizeBy": "none",
+            "description": "Asiento"
+          },
+          {
+            "name": "sociedad",
+            "dataType": "string",
+            "sourceColumn": "sociedad",
+            "summarizeBy": "none",
+            "description": "Sociedad"
+          },
+          {
+            "name": "ejercicio",
+            "dataType": "int64",
+            "sourceColumn": "ejercicio",
+            "summarizeBy": "none",
+            "description": "Ejercicio"
+          },
+          {
+            "name": "documento",
+            "dataType": "string",
+            "sourceColumn": "documento",
+            "summarizeBy": "none",
+            "description": "Documento"
+          },
+          {
+            "name": "fecha_contable",
+            "dataType": "dateTime",
+            "sourceColumn": "fecha_contable",
+            "summarizeBy": "none",
+            "description": "Fecha contable",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "moneda",
+            "dataType": "string",
+            "sourceColumn": "moneda",
+            "summarizeBy": "none",
+            "description": "Moneda"
+          },
+          {
+            "name": "lineas_en_asiento",
+            "dataType": "int64",
+            "sourceColumn": "lineas_en_asiento",
+            "summarizeBy": "none",
+            "description": "Líneas"
+          },
+          {
+            "name": "saldo",
+            "dataType": "decimal",
+            "sourceColumn": "saldo",
+            "summarizeBy": "none",
+            "description": "Saldo",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "problema_datos",
+            "dataType": "string",
+            "sourceColumn": "problema_datos",
+            "summarizeBy": "none",
+            "description": "Control de calidad"
+          },
+          {
+            "name": "origen_far_demo",
+            "dataType": "string",
+            "sourceColumn": "origen_far_demo",
+            "summarizeBy": "none",
+            "description": "Origen FAR (demo)"
+          },
+          {
+            "name": "importe_objetivo_demo",
+            "dataType": "decimal",
+            "sourceColumn": "importe_objetivo_demo",
+            "summarizeBy": "none",
+            "description": "Importe objetivo (MXN)",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "contrapartes_far_demo",
+            "dataType": "int64",
+            "sourceColumn": "contrapartes_far_demo",
+            "summarizeBy": "none",
+            "description": "Contrapartes"
+          },
+          {
+            "name": "reglas_con_coincidencia",
+            "dataType": "int64",
+            "sourceColumn": "reglas_con_coincidencia",
+            "summarizeBy": "none",
+            "description": "Avisos"
+          },
+          {
+            "name": "reglas_no_evaluables",
+            "dataType": "int64",
+            "sourceColumn": "reglas_no_evaluables",
+            "summarizeBy": "none",
+            "description": "Reglas pendientes"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Asientos",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    // Datos ficticios del piloto SQL. Mantener los nombres al conectar Databricks.",
+                "    Datos = #table(type table [asiento_id = nullable text, sociedad = nullable text, ejercicio = nullable number, documento = nullable text, fecha_contable = nullable date, moneda = nullable text, lineas_en_asiento = nullable number, saldo = nullable number, problema_datos = nullable text, origen_far_demo = nullable text, importe_objetivo_demo = nullable number, contrapartes_far_demo = nullable number, reglas_con_coincidencia = nullable number, reglas_no_evaluables = nullable number], {",
+                "        {\"DEMO_A|2026|001\", \"DEMO_A\", 2026, \"001\", #date(2026, 10, 15), \"MXN\", 2, 0.00, null, \"FUERA_DE_ALCANCE\", null, null, 1, 0},\n        {\"DEMO_A|2026|002\", \"DEMO_A\", 2026, \"002\", #date(2026, 11, 3), \"MXN\", 2, 0.00, null, \"FUERA_DE_ALCANCE\", null, null, 1, 0},\n        {\"DEMO_A|2026|003\", \"DEMO_A\", 2026, \"003\", #date(2026, 11, 3), \"MXN\", 2, 0.00, null, \"FUERA_DE_ALCANCE\", null, null, 1, 0},\n        {\"DEMO_A|2026|004\", \"DEMO_A\", 2026, \"004\", #date(2026, 11, 3), \"MXN\", 2, 0.00, null, \"FUERA_DE_ALCANCE\", null, null, 1, 0},\n        {\"DEMO_A|2026|005\", \"DEMO_A\", 2026, \"005\", #date(2026, 11, 3), \"MXN\", 3, 0.00, null, \"FUERA_DE_ALCANCE\", null, null, 0, 0},\n        {\"DEMO_A|2026|006\", \"DEMO_A\", 2026, \"006\", #date(2026, 11, 4), \"MXN\", 2, 0.00, null, \"FAR\", 2500.00, 1, 0, 0},\n        {\"DEMO_A|2026|007\", \"DEMO_A\", 2026, \"007\", #date(2026, 11, 4), \"MXN\", 3, 0.00, null, \"FUERA_DE_FAR\", 5500.00, 2, 0, 0},\n        {\"DEMO_A|2026|008\", \"DEMO_A\", 2026, \"008\", #date(2026, 11, 4), \"MXN\", 2, 0.00, null, \"DESCONOCIDO\", 500.00, 1, 0, 0},\n        {\"DEMO_A|2026|009\", \"DEMO_A\", 2026, \"009\", #date(2026, 11, 4), \"MXN\", 3, 0.00, null, \"MIXTO\", 300.00, 1, 0, 0},\n        {\"DEMO_A|2026|010\", \"DEMO_A\", 2026, \"010\", #date(2026, 11, 4), \"MXN\", 2, 10.00, \"Saldo pendiente de conciliación\", \"FUERA_DE_FAR\", null, null, 0, 5},\n        {\"DEMO_A|2026|011\", \"DEMO_A\", 2026, \"011\", #date(2026, 11, 4), \"MXN\", 2, 0.00, \"Cuenta sin familia\", \"FUERA_DE_ALCANCE\", null, null, 0, 5},\n        {\"DEMO_B|2026|001\", \"DEMO_B\", 2026, \"001\", #date(2026, 10, 15), \"MXN\", 2, 0.00, null, \"FUERA_DE_ALCANCE\", null, null, 1, 0}",
+                "    }),",
+                "    Tipos = Table.TransformColumnTypes(Datos, {{\"asiento_id\", type text}, {\"sociedad\", type text}, {\"ejercicio\", Int64.Type}, {\"documento\", type text}, {\"fecha_contable\", type date}, {\"moneda\", type text}, {\"lineas_en_asiento\", Int64.Type}, {\"saldo\", Currency.Type}, {\"problema_datos\", type text}, {\"origen_far_demo\", type text}, {\"importe_objetivo_demo\", Currency.Type}, {\"contrapartes_far_demo\", Int64.Type}, {\"reglas_con_coincidencia\", Int64.Type}, {\"reglas_no_evaluables\", Int64.Type}}, \"es-MX\")",
+                "in",
+                "    Tipos"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Asientos del piloto",
+            "expression": "COUNTROWS(Asientos)",
+            "formatString": "#,0",
+            "description": "Asientos únicos dentro del corte ficticio seleccionado."
+          },
+          {
+            "name": "Asientos con aviso",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(Asientos), Asientos[reglas_con_coincidencia] > 0), 0)",
+            "formatString": "#,0",
+            "description": "Asientos con al menos una coincidencia."
+          },
+          {
+            "name": "Asientos no evaluables",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(Asientos), Asientos[reglas_no_evaluables] > 0), 0)",
+            "formatString": "#,0",
+            "description": "Asientos con al menos una evaluación pendiente por datos o calidad."
+          },
+          {
+            "name": "Cobertura completa",
+            "expression": "DIVIDE([Asientos del piloto] - [Asientos no evaluables], [Asientos del piloto])",
+            "formatString": "0.0%",
+            "description": "Asientos con las cinco reglas evaluadas respecto al total seleccionado."
+          },
+          {
+            "name": "Coincidencias por regla",
+            "expression": "COALESCE(CALCULATE(DISTINCTCOUNT(Evaluaciones[asiento_id]), Evaluaciones[estado_evaluacion] = \"COINCIDENCIA\"), 0)",
+            "formatString": "#,0",
+            "description": "Asientos distintos que coincidieron con la regla seleccionada."
+          },
+          {
+            "name": "Líneas del asiento",
+            "expression": "IF(HASONEVALUE(Asientos[asiento_id]), COUNTROWS(Lineas))",
+            "formatString": "#,0",
+            "description": "Cantidad de líneas del asiento seleccionado."
+          },
+          {
+            "name": "Saldo del asiento",
+            "expression": "IF(HASONEVALUE(Asientos[asiento_id]), SUM(Lineas[importe]))",
+            "formatString": "#,0.00",
+            "description": "Suma con signo, visible solo al seleccionar un asiento. Importes del piloto en MXN."
+          }
+        ]
+      },
+      {
+        "name": "Evaluaciones",
+        "description": "Una fila por asiento y regla vigente. NO_EVALUABLE permanece en el denominador.",
+        "columns": [
+          {
+            "name": "asiento_id",
+            "dataType": "string",
+            "sourceColumn": "asiento_id",
+            "summarizeBy": "none",
+            "description": "Asiento"
+          },
+          {
+            "name": "sociedad",
+            "dataType": "string",
+            "sourceColumn": "sociedad",
+            "summarizeBy": "none",
+            "description": "Sociedad"
+          },
+          {
+            "name": "ejercicio",
+            "dataType": "int64",
+            "sourceColumn": "ejercicio",
+            "summarizeBy": "none",
+            "description": "Ejercicio"
+          },
+          {
+            "name": "documento",
+            "dataType": "string",
+            "sourceColumn": "documento",
+            "summarizeBy": "none",
+            "description": "Documento"
+          },
+          {
+            "name": "fecha_contable",
+            "dataType": "dateTime",
+            "sourceColumn": "fecha_contable",
+            "summarizeBy": "none",
+            "description": "Fecha contable",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "regla_id",
+            "dataType": "string",
+            "sourceColumn": "regla_id",
+            "summarizeBy": "none",
+            "description": "Regla"
+          },
+          {
+            "name": "version_regla",
+            "dataType": "int64",
+            "sourceColumn": "version_regla",
+            "summarizeBy": "none",
+            "description": "Versión"
+          },
+          {
+            "name": "estado_evaluacion",
+            "dataType": "string",
+            "sourceColumn": "estado_evaluacion",
+            "summarizeBy": "none",
+            "description": "Resultado"
+          },
+          {
+            "name": "razon_evaluacion",
+            "dataType": "string",
+            "sourceColumn": "razon_evaluacion",
+            "summarizeBy": "none",
+            "description": "Motivo"
+          },
+          {
+            "name": "pares_regla_candidatos",
+            "dataType": "int64",
+            "sourceColumn": "pares_regla_candidatos",
+            "summarizeBy": "none",
+            "description": "Pares candidatos"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Evaluaciones",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    // Datos ficticios del piloto SQL. Mantener los nombres al conectar Databricks.",
+                "    Datos = #table(type table [asiento_id = nullable text, sociedad = nullable text, ejercicio = nullable number, documento = nullable text, fecha_contable = nullable date, regla_id = nullable text, version_regla = nullable number, estado_evaluacion = nullable text, razon_evaluacion = nullable text, pares_regla_candidatos = nullable number], {",
+                "        {\"DEMO_A|2026|001\", \"DEMO_A\", 2026, \"001\", #date(2026, 10, 15), \"R01\", 1, \"COINCIDENCIA\", \"Familias en lados opuestos\", 1},\n        {\"DEMO_A|2026|001\", \"DEMO_A\", 2026, \"001\", #date(2026, 10, 15), \"R02\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|001\", \"DEMO_A\", 2026, \"001\", #date(2026, 10, 15), \"R03\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|001\", \"DEMO_A\", 2026, \"001\", #date(2026, 10, 15), \"R04\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|001\", \"DEMO_A\", 2026, \"001\", #date(2026, 10, 15), \"R05\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|002\", \"DEMO_A\", 2026, \"002\", #date(2026, 11, 3), \"R01\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|002\", \"DEMO_A\", 2026, \"002\", #date(2026, 11, 3), \"R02\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|002\", \"DEMO_A\", 2026, \"002\", #date(2026, 11, 3), \"R03\", 2, \"COINCIDENCIA\", \"Familias en lados opuestos\", 1},\n        {\"DEMO_A|2026|002\", \"DEMO_A\", 2026, \"002\", #date(2026, 11, 3), \"R04\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|002\", \"DEMO_A\", 2026, \"002\", #date(2026, 11, 3), \"R05\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|003\", \"DEMO_A\", 2026, \"003\", #date(2026, 11, 3), \"R01\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|003\", \"DEMO_A\", 2026, \"003\", #date(2026, 11, 3), \"R02\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|003\", \"DEMO_A\", 2026, \"003\", #date(2026, 11, 3), \"R03\", 2, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|003\", \"DEMO_A\", 2026, \"003\", #date(2026, 11, 3), \"R04\", 1, \"COINCIDENCIA\", \"Familias en lados opuestos\", 1},\n        {\"DEMO_A|2026|003\", \"DEMO_A\", 2026, \"003\", #date(2026, 11, 3), \"R05\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|004\", \"DEMO_A\", 2026, \"004\", #date(2026, 11, 3), \"R01\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|004\", \"DEMO_A\", 2026, \"004\", #date(2026, 11, 3), \"R02\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|004\", \"DEMO_A\", 2026, \"004\", #date(2026, 11, 3), \"R03\", 2, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|004\", \"DEMO_A\", 2026, \"004\", #date(2026, 11, 3), \"R04\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|004\", \"DEMO_A\", 2026, \"004\", #date(2026, 11, 3), \"R05\", 1, \"COINCIDENCIA\", \"Familias en lados opuestos\", 1},\n        {\"DEMO_A|2026|005\", \"DEMO_A\", 2026, \"005\", #date(2026, 11, 3), \"R01\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|005\", \"DEMO_A\", 2026, \"005\", #date(2026, 11, 3), \"R02\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|005\", \"DEMO_A\", 2026, \"005\", #date(2026, 11, 3), \"R03\", 2, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|005\", \"DEMO_A\", 2026, \"005\", #date(2026, 11, 3), \"R04\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|005\", \"DEMO_A\", 2026, \"005\", #date(2026, 11, 3), \"R05\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|006\", \"DEMO_A\", 2026, \"006\", #date(2026, 11, 4), \"R01\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|006\", \"DEMO_A\", 2026, \"006\", #date(2026, 11, 4), \"R02\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|006\", \"DEMO_A\", 2026, \"006\", #date(2026, 11, 4), \"R03\", 2, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|006\", \"DEMO_A\", 2026, \"006\", #date(2026, 11, 4), \"R04\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|006\", \"DEMO_A\", 2026, \"006\", #date(2026, 11, 4), \"R05\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|007\", \"DEMO_A\", 2026, \"007\", #date(2026, 11, 4), \"R01\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|007\", \"DEMO_A\", 2026, \"007\", #date(2026, 11, 4), \"R02\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|007\", \"DEMO_A\", 2026, \"007\", #date(2026, 11, 4), \"R03\", 2, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|007\", \"DEMO_A\", 2026, \"007\", #date(2026, 11, 4), \"R04\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|007\", \"DEMO_A\", 2026, \"007\", #date(2026, 11, 4), \"R05\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|008\", \"DEMO_A\", 2026, \"008\", #date(2026, 11, 4), \"R01\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|008\", \"DEMO_A\", 2026, \"008\", #date(2026, 11, 4), \"R02\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|008\", \"DEMO_A\", 2026, \"008\", #date(2026, 11, 4), \"R03\", 2, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|008\", \"DEMO_A\", 2026, \"008\", #date(2026, 11, 4), \"R04\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|008\", \"DEMO_A\", 2026, \"008\", #date(2026, 11, 4), \"R05\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|009\", \"DEMO_A\", 2026, \"009\", #date(2026, 11, 4), \"R01\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|009\", \"DEMO_A\", 2026, \"009\", #date(2026, 11, 4), \"R02\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|009\", \"DEMO_A\", 2026, \"009\", #date(2026, 11, 4), \"R03\", 2, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|009\", \"DEMO_A\", 2026, \"009\", #date(2026, 11, 4), \"R04\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|009\", \"DEMO_A\", 2026, \"009\", #date(2026, 11, 4), \"R05\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_A|2026|010\", \"DEMO_A\", 2026, \"010\", #date(2026, 11, 4), \"R01\", 1, \"NO_EVALUABLE\", \"Saldo pendiente de conciliación\", null},\n        {\"DEMO_A|2026|010\", \"DEMO_A\", 2026, \"010\", #date(2026, 11, 4), \"R02\", 1, \"NO_EVALUABLE\", \"Saldo pendiente de conciliación\", null},\n        {\"DEMO_A|2026|010\", \"DEMO_A\", 2026, \"010\", #date(2026, 11, 4), \"R03\", 2, \"NO_EVALUABLE\", \"Saldo pendiente de conciliación\", null},\n        {\"DEMO_A|2026|010\", \"DEMO_A\", 2026, \"010\", #date(2026, 11, 4), \"R04\", 1, \"NO_EVALUABLE\", \"Saldo pendiente de conciliación\", null},\n        {\"DEMO_A|2026|010\", \"DEMO_A\", 2026, \"010\", #date(2026, 11, 4), \"R05\", 1, \"NO_EVALUABLE\", \"Saldo pendiente de conciliación\", null},\n        {\"DEMO_A|2026|011\", \"DEMO_A\", 2026, \"011\", #date(2026, 11, 4), \"R01\", 1, \"NO_EVALUABLE\", \"Cuenta sin familia\", null},\n        {\"DEMO_A|2026|011\", \"DEMO_A\", 2026, \"011\", #date(2026, 11, 4), \"R02\", 1, \"NO_EVALUABLE\", \"Cuenta sin familia\", null},\n        {\"DEMO_A|2026|011\", \"DEMO_A\", 2026, \"011\", #date(2026, 11, 4), \"R03\", 2, \"NO_EVALUABLE\", \"Cuenta sin familia\", null},\n        {\"DEMO_A|2026|011\", \"DEMO_A\", 2026, \"011\", #date(2026, 11, 4), \"R04\", 1, \"NO_EVALUABLE\", \"Cuenta sin familia\", null},\n        {\"DEMO_A|2026|011\", \"DEMO_A\", 2026, \"011\", #date(2026, 11, 4), \"R05\", 1, \"NO_EVALUABLE\", \"Cuenta sin familia\", null},\n        {\"DEMO_B|2026|001\", \"DEMO_B\", 2026, \"001\", #date(2026, 10, 15), \"R01\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_B|2026|001\", \"DEMO_B\", 2026, \"001\", #date(2026, 10, 15), \"R02\", 1, \"COINCIDENCIA\", \"Familias en lados opuestos\", 1},\n        {\"DEMO_B|2026|001\", \"DEMO_B\", 2026, \"001\", #date(2026, 10, 15), \"R03\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_B|2026|001\", \"DEMO_B\", 2026, \"001\", #date(2026, 10, 15), \"R04\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0},\n        {\"DEMO_B|2026|001\", \"DEMO_B\", 2026, \"001\", #date(2026, 10, 15), \"R05\", 1, \"SIN_COINCIDENCIA\", \"Sin cruce de familias en lados opuestos\", 0}",
+                "    }),",
+                "    Tipos = Table.TransformColumnTypes(Datos, {{\"asiento_id\", type text}, {\"sociedad\", type text}, {\"ejercicio\", Int64.Type}, {\"documento\", type text}, {\"fecha_contable\", type date}, {\"regla_id\", type text}, {\"version_regla\", Int64.Type}, {\"estado_evaluacion\", type text}, {\"razon_evaluacion\", type text}, {\"pares_regla_candidatos\", Int64.Type}}, \"es-MX\")",
+                "in",
+                "    Tipos"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Lineas",
+        "description": "Una fila por línea original. S representa debe y H haber en este piloto.",
+        "columns": [
+          {
+            "name": "asiento_id",
+            "dataType": "string",
+            "sourceColumn": "asiento_id",
+            "summarizeBy": "none",
+            "description": "Asiento"
+          },
+          {
+            "name": "sociedad",
+            "dataType": "string",
+            "sourceColumn": "sociedad",
+            "summarizeBy": "none",
+            "description": "Sociedad"
+          },
+          {
+            "name": "ejercicio",
+            "dataType": "int64",
+            "sourceColumn": "ejercicio",
+            "summarizeBy": "none",
+            "description": "Ejercicio"
+          },
+          {
+            "name": "documento",
+            "dataType": "string",
+            "sourceColumn": "documento",
+            "summarizeBy": "none",
+            "description": "Documento"
+          },
+          {
+            "name": "fecha_contable",
+            "dataType": "dateTime",
+            "sourceColumn": "fecha_contable",
+            "summarizeBy": "none",
+            "description": "Fecha contable",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "linea",
+            "dataType": "int64",
+            "sourceColumn": "linea",
+            "summarizeBy": "none",
+            "description": "N.º línea"
+          },
+          {
+            "name": "cuenta",
+            "dataType": "string",
+            "sourceColumn": "cuenta",
+            "summarizeBy": "none",
+            "description": "Cuenta"
+          },
+          {
+            "name": "familia",
+            "dataType": "string",
+            "sourceColumn": "familia",
+            "summarizeBy": "none",
+            "description": "Familia"
+          },
+          {
+            "name": "moneda",
+            "dataType": "string",
+            "sourceColumn": "moneda",
+            "summarizeBy": "none",
+            "description": "Moneda"
+          },
+          {
+            "name": "lado",
+            "dataType": "string",
+            "sourceColumn": "lado",
+            "summarizeBy": "none",
+            "description": "Debe / haber"
+          },
+          {
+            "name": "importe",
+            "dataType": "decimal",
+            "sourceColumn": "importe",
+            "summarizeBy": "none",
+            "description": "Importe",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "prefijo",
+            "dataType": "string",
+            "sourceColumn": "prefijo",
+            "summarizeBy": "none",
+            "description": "Prefijo"
+          },
+          {
+            "name": "origen_prueba",
+            "dataType": "string",
+            "sourceColumn": "origen_prueba",
+            "summarizeBy": "none",
+            "description": "Marcador FAR (demo)"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Lineas",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    // Datos ficticios del piloto SQL. Mantener los nombres al conectar Databricks.",
+                "    Datos = #table(type table [asiento_id = nullable text, sociedad = nullable text, ejercicio = nullable number, documento = nullable text, fecha_contable = nullable date, linea = nullable number, cuenta = nullable text, familia = nullable text, moneda = nullable text, lado = nullable text, importe = nullable number, prefijo = nullable text, origen_prueba = nullable text], {",
+                "        {\"DEMO_A|2026|001\", \"DEMO_A\", 2026, \"001\", #date(2026, 10, 15), 1, \"A10101\", \"EFECTIVO\", \"MXN\", \"S\", 3000.00, \"A-101\", null},\n        {\"DEMO_A|2026|001\", \"DEMO_A\", 2026, \"001\", #date(2026, 10, 15), 2, \"I30101\", \"INGRESO\", \"MXN\", \"H\", -3000.00, \"I-301\", null},\n        {\"DEMO_A|2026|002\", \"DEMO_A\", 2026, \"002\", #date(2026, 11, 3), 1, \"A20401\", \"ACTIVO\", \"MXN\", \"S\", 1500.00, \"A-204\", null},\n        {\"DEMO_A|2026|002\", \"DEMO_A\", 2026, \"002\", #date(2026, 11, 3), 2, \"G40101\", \"GASTO\", \"MXN\", \"H\", -1500.00, \"G-401\", null},\n        {\"DEMO_A|2026|003\", \"DEMO_A\", 2026, \"003\", #date(2026, 11, 3), 1, \"P25001\", \"PASIVO\", \"MXN\", \"S\", 1200.00, \"P-250\", null},\n        {\"DEMO_A|2026|003\", \"DEMO_A\", 2026, \"003\", #date(2026, 11, 3), 2, \"I30101\", \"INGRESO\", \"MXN\", \"H\", -1200.00, \"I-301\", null},\n        {\"DEMO_A|2026|004\", \"DEMO_A\", 2026, \"004\", #date(2026, 11, 3), 1, \"A20401\", \"ACTIVO\", \"MXN\", \"S\", 900.00, \"A-204\", null},\n        {\"DEMO_A|2026|004\", \"DEMO_A\", 2026, \"004\", #date(2026, 11, 3), 2, \"P28001\", \"PROVISION\", \"MXN\", \"H\", -900.00, \"P-280\", null},\n        {\"DEMO_A|2026|005\", \"DEMO_A\", 2026, \"005\", #date(2026, 11, 3), 1, \"A10101\", \"EFECTIVO\", \"MXN\", \"S\", 100.00, \"A-101\", null},\n        {\"DEMO_A|2026|005\", \"DEMO_A\", 2026, \"005\", #date(2026, 11, 3), 2, \"G40101\", \"GASTO\", \"MXN\", \"S\", 100.00, \"G-401\", null},\n        {\"DEMO_A|2026|005\", \"DEMO_A\", 2026, \"005\", #date(2026, 11, 3), 3, \"X90001\", \"OTRO\", \"MXN\", \"H\", -200.00, \"X-900\", null},\n        {\"DEMO_A|2026|006\", \"DEMO_A\", 2026, \"006\", #date(2026, 11, 4), 1, \"A25001\", \"ACTIVO\", \"MXN\", \"S\", 2500.00, \"A-250\", null},\n        {\"DEMO_A|2026|006\", \"DEMO_A\", 2026, \"006\", #date(2026, 11, 4), 2, \"P24001\", \"PASIVO\", \"MXN\", \"H\", -2500.00, \"P-240\", \"FAR_DEMO\"},\n        {\"DEMO_A|2026|007\", \"DEMO_A\", 2026, \"007\", #date(2026, 11, 4), 1, \"A10101\", \"EFECTIVO\", \"MXN\", \"S\", 4500.00, \"A-101\", null},\n        {\"DEMO_A|2026|007\", \"DEMO_A\", 2026, \"007\", #date(2026, 11, 4), 2, \"A15001\", \"ACTIVO\", \"MXN\", \"S\", 1000.00, \"A-150\", null},\n        {\"DEMO_A|2026|007\", \"DEMO_A\", 2026, \"007\", #date(2026, 11, 4), 3, \"P24001\", \"PASIVO\", \"MXN\", \"H\", -5500.00, \"P-240\", \"NO_FAR_DEMO\"},\n        {\"DEMO_A|2026|008\", \"DEMO_A\", 2026, \"008\", #date(2026, 11, 4), 1, \"A10101\", \"EFECTIVO\", \"MXN\", \"S\", 500.00, \"A-101\", null},\n        {\"DEMO_A|2026|008\", \"DEMO_A\", 2026, \"008\", #date(2026, 11, 4), 2, \"P24001\", \"PASIVO\", \"MXN\", \"H\", -500.00, \"P-240\", null},\n        {\"DEMO_A|2026|009\", \"DEMO_A\", 2026, \"009\", #date(2026, 11, 4), 1, \"A10101\", \"EFECTIVO\", \"MXN\", \"S\", 300.00, \"A-101\", null},\n        {\"DEMO_A|2026|009\", \"DEMO_A\", 2026, \"009\", #date(2026, 11, 4), 2, \"P24001\", \"PASIVO\", \"MXN\", \"H\", -200.00, \"P-240\", \"NO_FAR_DEMO\"},\n        {\"DEMO_A|2026|009\", \"DEMO_A\", 2026, \"009\", #date(2026, 11, 4), 3, \"P24001\", \"PASIVO\", \"MXN\", \"H\", -100.00, \"P-240\", \"FAR_DEMO\"},\n        {\"DEMO_A|2026|010\", \"DEMO_A\", 2026, \"010\", #date(2026, 11, 4), 1, \"A10101\", \"EFECTIVO\", \"MXN\", \"S\", 300.00, \"A-101\", null},\n        {\"DEMO_A|2026|010\", \"DEMO_A\", 2026, \"010\", #date(2026, 11, 4), 2, \"P24001\", \"PASIVO\", \"MXN\", \"H\", -290.00, \"P-240\", \"NO_FAR_DEMO\"},\n        {\"DEMO_A|2026|011\", \"DEMO_A\", 2026, \"011\", #date(2026, 11, 4), 1, \"A10101\", \"EFECTIVO\", \"MXN\", \"S\", 400.00, \"A-101\", null},\n        {\"DEMO_A|2026|011\", \"DEMO_A\", 2026, \"011\", #date(2026, 11, 4), 2, \"X91001\", null, \"MXN\", \"H\", -400.00, \"X-910\", null},\n        {\"DEMO_B|2026|001\", \"DEMO_B\", 2026, \"001\", #date(2026, 10, 15), 1, \"G40101\", \"GASTO\", \"MXN\", \"S\", 2000.00, \"G-401\", null},\n        {\"DEMO_B|2026|001\", \"DEMO_B\", 2026, \"001\", #date(2026, 10, 15), 2, \"A10101\", \"EFECTIVO\", \"MXN\", \"H\", -2000.00, \"A-101\", null}",
+                "    }),",
+                "    Tipos = Table.TransformColumnTypes(Datos, {{\"asiento_id\", type text}, {\"sociedad\", type text}, {\"ejercicio\", Int64.Type}, {\"documento\", type text}, {\"fecha_contable\", type date}, {\"linea\", Int64.Type}, {\"cuenta\", type text}, {\"familia\", type text}, {\"moneda\", type text}, {\"lado\", type text}, {\"importe\", Currency.Type}, {\"prefijo\", type text}, {\"origen_prueba\", type text}}, \"es-MX\")",
+                "in",
+                "    Tipos"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "d8f28a49-38b3-4844-9053-ce30b1fbb9ce",
+        "fromTable": "Evaluaciones",
+        "fromColumn": "asiento_id",
+        "toTable": "Asientos",
+        "toColumn": "asiento_id",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "87fcdec5-dd13-4e23-83f5-00acf8a798e4",
+        "fromTable": "Lineas",
+        "fromColumn": "asiento_id",
+        "toTable": "Asientos",
+        "toColumn": "asiento_id",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Asientos\",\"Evaluaciones\",\"Lineas\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

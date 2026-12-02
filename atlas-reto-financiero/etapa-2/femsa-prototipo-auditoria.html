@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exploración contable | Prototipo Atlas</title>
+  <style>
+    :root {
+      color-scheme:light;
+      --paper:#f6f5f1; --white:#fff; --ink:#232b26; --muted:#505d54;
+      --line:#dce1d9; --green:#205742; --pale:#eaf2ea; --mint:#6f987f;
+      --rust:#a94f39; --sand:#f8ebdc; --bronze:#8c522d; --grey:#aaa79a;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.55 system-ui,sans-serif; }
+    h1,h2,h3,p { margin:0; }
+    h1,h2 { font-family:Georgia,serif; font-weight:400; line-height:1.11; letter-spacing:-.035em; }
+    h1 { font-size:clamp(2.5rem,6vw,4.2rem); max-width:18ch; }
+    h2 { font-size:clamp(1.55rem,3vw,2.02rem); }
+    h3 { font-size:.98rem; }
+    a { color:inherit; }
+    :focus-visible { outline:3px solid #20794f; outline-offset:3px; }
+    [hidden] { display:none !important; }
+    button,input,select,textarea { font:inherit; }
+    button { cursor:pointer; }
+    button:disabled { cursor:default; opacity:.65; }
+    code { font: .93em ui-monospace,Consolas,monospace; }
+    .frame { width:min(1220px,calc(100% - 4rem)); margin-inline:auto; }
+    .top { background:#e9eee5; border-bottom:1px solid var(--line); }
+    .top-grid { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); align-items:end; padding-block:2.5rem 2.4rem; gap:2rem; }
+    .kicker { color:var(--green); font-size:.72rem; font-weight:780; letter-spacing:.115em; text-transform:uppercase; margin-bottom:.55rem; }
+    .subtitle { color:var(--muted); max-width:44ch; margin-top:.75rem; font-size:1rem; }
+    .sample { padding:.95rem 1rem; background:#f7f3e9; border-left:3px solid #a47c50; border-radius:0 .4rem .4rem 0; color:#584934; font-size:.86rem; }
+    .sample strong { display:block; margin-bottom:.22rem; }
+    .shell { padding-block:1.2rem 2.3rem; }
+    .filters { display:flex; flex-wrap:wrap; align-items:end; gap:.7rem .85rem; background:var(--white); border:1px solid var(--line); padding:.8rem .95rem; border-radius:.6rem; margin-bottom:1rem; }
+    .filters label,.field { display:grid; gap:.23rem; font-size:.78rem; font-weight:700; color:var(--muted); }
+    select,input,textarea { min-height:2.4rem; min-width:0; max-width:100%; border:1px solid #a9b6ab; border-radius:.35rem; padding:.35rem .5rem; color:var(--ink); background:var(--white); font-size:.87rem; font-weight:500; }
+    .filters select { min-width:10.2rem; }
+    .button { border:1px solid #b3c4b7; border-radius:.35rem; padding:.38rem .72rem; min-height:2.4rem; color:var(--green); background:var(--white); font-size:.84rem; font-weight:680; }
+    .button:hover { background:var(--pale); }
+    .primary { color:white; background:var(--green); border-color:var(--green); }
+    .primary:hover { background:#154531; }
+    .active-filter { color:var(--muted); font-size:.84rem; padding-bottom:.36rem; margin-left:auto; }
+    .views { display:flex; gap:.15rem; border-bottom:1px solid #bfcbbf; margin-bottom:1.05rem; }
+    .views button { border:0; background:transparent; color:var(--muted); border-bottom:3px solid transparent; padding:.6rem .8rem .5rem; text-align:left; font-weight:650; font-size:.9rem; }
+    .views button[aria-pressed="true"] { color:var(--green); border-color:var(--green); background:var(--pale); }
+    .views button:hover { color:var(--green); }
+    .section-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; padding:.25rem 0 .85rem; }
+    .section-heading p,.description { color:var(--muted); font-size:.88rem; margin-top:.37rem; line-height:1.5; }
+    .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.7rem; margin-bottom:.85rem; }
+    .card,.panel { background:var(--white); border:1px solid var(--line); border-radius:.6rem; }
+    .card { padding:.82rem .93rem; }
+    .card dt { color:var(--muted); font-size:.81rem; font-weight:680; }
+    .card dd { margin:.14rem 0; font:1.8rem/1.15 Georgia,serif; font-variant-numeric:tabular-nums; }
+    .card p { color:var(--muted); font-size:.76rem; margin-top:.2rem; }
+    .grid-two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; }
+    .panel { padding:.9rem 1rem; min-width:0; }
+    .stack { display:flex; height:.8rem; background:#f0f1ed; border-radius:1rem; overflow:hidden; margin:1rem 0 .66rem; }
+    .tone-far { background:var(--mint); }
+    .tone-fuera { background:var(--rust); }
+    .tone-unknown { background:var(--grey); }
+    .legend { display:grid; gap:.34rem; margin:0; padding:0; list-style:none; }
+    .legend li { display:grid; grid-template-columns: .75rem 1fr max-content; gap:.55rem; align-items:center; font-size:.85rem; }
+    .dot { width:.62rem; height:.62rem; border-radius:50%; }
+    .plot { display:grid; gap:.7rem; margin-top:.8rem; }
+    .plot-row { display:grid; grid-template-columns:minmax(6.6rem,1fr) minmax(0,1fr) auto; align-items:center; gap:.52rem; }
+    .plot-row button,.text-button { border:0; border-radius:.15rem; background:transparent; padding:0; text-align:left; font-weight:650; color:var(--green); text-decoration:underline; text-underline-offset:.16em; font-size:.84rem; }
+    .plot-row button:hover,.text-button:hover { color:#14291e; }
+    .plot-track { height:.48rem; border-radius:1rem; background:#edf0eb; overflow:hidden; }
+    .plot-track span { display:block; background:var(--mint); height:100%; border-radius:inherit; }
+    .measure { font-size:.77rem; color:var(--muted); text-align:right; font-variant-numeric:tabular-nums; }
+    .guidance { color:var(--muted); font-size:.82rem; padding:.65rem 0 0; }
+    .table-scroll { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:.85rem; }
+    th,td { text-align:left; vertical-align:top; padding:.59rem .56rem; border-bottom:1px solid #e3e7e0; }
+    th { background:#f1f3ee; color:#3e5245; font-weight:720; font-size:.76rem; }
+    tr:last-child td { border-bottom:none; }
+    .amount { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .muted { color:var(--muted); }
+    .pill { display:inline-block; padding:.13rem .44rem; border-radius:.3rem; font-size:.73rem; font-weight:690; white-space:nowrap; }
+    .pill-alta { background:#f7e6de; color:#843f2d; }
+    .pill-media { background:#f8efdd; color:#704715; }
+    .pill-base { background:#edf2eb; color:#355744; }
+    .pill-datos { background:#edeee9; color:#40473e; }
+    .row-note { display:block; color:var(--muted); font-size:.76rem; }
+    .queue-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.5rem; margin-bottom:.5rem; }
+    .queue-bar label { font-size:.83rem; }
+    .case-heading { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.55rem; align-items:baseline; }
+    .case-grid { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:.8rem; align-items:start; }
+    .detail-meta { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.4rem .7rem; margin:.75rem 0; }
+    .detail-meta div { padding:.42rem 0; border-top:1px solid var(--line); }
+    .detail-meta dt { color:var(--muted); font-size:.75rem; }
+    .detail-meta dd { margin:0; font-size:.89rem; font-weight:650; }
+    .review-form { display:grid; gap:.6rem; margin-top:.55rem; }
+    textarea { width:100%; resize:vertical; }
+    .decision-result { font-size:.8rem; color:var(--green); min-height:1em; }
+    .empty { padding:1.1rem .5rem; color:var(--muted); }
+    .footnote { color:var(--muted); margin-top:1rem; font-size:.76rem; border-top:1px solid var(--line); padding-top:.75rem; }
+    @media (max-width:850px) {
+      .frame { width:calc(100% - 1.6rem); }
+      .top-grid { grid-template-columns:1fr; gap:1rem; padding-block:1.6rem; }
+      .case-grid { grid-template-columns:1fr; }
+      .active-filter { margin-left:0; }
+    }
+    @media (max-width:625px) {
+      .grid-two { grid-template-columns:1fr; }
+      .cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .filters label { flex:1 1 7rem; }
+      .filters select { min-width:0; width:100%; }
+      .views { flex-wrap:wrap; }
+      .views button { flex:1 1 7rem; }
+      .detail-meta { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="frame top-grid">
+      <div>
+        <p class="kicker">Equipo Atlas · Reto FEMSA</p>
+        <h1>Exploración contable</h1>
+        <p class="subtitle">Del volumen de asientos a una lista de casos que auditoría puede priorizar, explicar y revisar.</p>
+      </div>
+      <p class="sample"><strong>Prototipo con datos ficticios</strong> La presentación del reto usa «FAR» para facturas pendientes de aplicar. En esta demo el origen viene marcado en los asientos de muestra. El campo real y los umbrales se confirman con el socio. Los cambios de revisión duran mientras esta página sigue abierta.</p>
+    </div>
+  </header>
+  <main class="frame shell">
+    <form class="filters" id="filters" aria-label="Filtros del reporte">
+      <label>Sociedad<select id="unit" name="unit"></select></label>
+      <label>Mes contable<select id="month" name="month"></select></label>
+      <label>Origen<select id="origin" name="origin"></select></label>
+      <button type="reset" class="button">Limpiar filtros</button>
+      <p class="active-filter" id="scope" role="status"></p>
+    </form>
+    <nav aria-label="Vistas del reporte" class="views">
+      <button type="button" data-view="panorama" aria-controls="panorama" aria-pressed="true">Panorama</button>
+      <button type="button" data-view="contrapartes" aria-controls="contrapartes" aria-pressed="false">Contrapartes</button>
+      <button type="button" data-view="bandeja" aria-controls="bandeja" aria-pressed="false">Bandeja</button>
+      <button type="button" data-view="detalle" aria-controls="detalle" aria-pressed="false">Detalle de asiento</button>
+    </nav>
+    <section id="panorama" aria-labelledby="panorama-title">
+      <div class="section-heading">
+        <div><h2 id="panorama-title" tabindex="-1">Dónde empezar a revisar</h2><p>El conteo se hace por asiento. El desglose separa los orígenes que todavía necesitan validación.</p></div>
+      </div>
+      <dl class="cards" id="cards"></dl>
+      <div class="grid-two">
+        <article class="panel">
+          <h3>Origen de los asientos</h3>
+          <p class="description">Distribución dentro de la selección actual.</p>
+          <div id="stack" class="stack" aria-hidden="true"></div>
+          <ul id="legend" class="legend"></ul>
+        </article>
+        <article class="panel">
+          <h3>Rubros de contraparte fuera de FAR</h3>
+          <p class="description">Ordenados por el importe de sus líneas. Elige un rubro para ver la evidencia.</p>
+          <div id="top-rubrics" class="plot"></div>
+        </article>
+      </div>
+    </section>
+    <section id="contrapartes" aria-labelledby="contrapartes-title" hidden>
+      <div class="section-heading"><div><h2 id="contrapartes-title" tabindex="-1">Contra qué cuentas se registraron</h2><p>La agrupación por prefijo permite reconocer un patrón y pasar al conjunto de asientos que lo forman.</p></div></div>
+      <div class="panel">
+        <h3>Contrapartes de asientos fuera de FAR</h3>
+        <p class="description">La cifra de cada rubro suma el importe absoluto de sus propias líneas. Un asiento puede aparecer en más de un rubro cuando tiene varias contrapartes. Selecciona el prefijo para abrir esos casos.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla de contrapartes">
+          <table><thead><tr><th scope="col">Prefijo y rubro</th><th scope="col">Asientos distintos</th><th scope="col">Líneas contraparte</th><th scope="col" class="amount">Importe de las líneas</th></tr></thead><tbody id="rubrics-body"></tbody></table>
+        </div>
+      </div>
+    </section>
+    <section id="bandeja" aria-labelledby="bandeja-title" hidden>
+      <div class="section-heading"><div><h2 id="bandeja-title" tabindex="-1">Qué revisar primero</h2><p>Se muestran los asientos fuera de FAR y los que requieren confirmar el origen.</p></div></div>
+      <div class="panel">
+        <div class="queue-bar"><p id="queue-caption" role="status"></p><label>Estado <select id="review-filter"><option value="">Todos los estados</option><option>Por revisar</option><option>Solicitar soporte</option><option>Escalar revisión</option><option>Cerrar con soporte</option></select></label></div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla de casos de revisión">
+          <table><thead><tr><th scope="col">Asiento y fecha</th><th scope="col">Contrapartes</th><th scope="col" class="amount">Importe analizado</th><th scope="col">Prioridad y motivo</th><th scope="col">Estado</th></tr></thead><tbody id="queue-body"></tbody></table>
+        </div>
+        <p class="guidance">Ejemplo de prioridad. Alta si el asiento supera o iguala $100,000 MXN y también se repite. Media si cumple uno de los dos criterios. Repetición significa tres o más asientos fuera de FAR de la misma sociedad, cuenta del reto y rubro de contraparte durante 30 días, incluido el asiento actual. Debe validarse con FEMSA.</p>
+      </div>
+    </section>
+    <section id="detalle" aria-labelledby="detalle-title" hidden>
+      <div class="section-heading"><div><h2 id="detalle-title" tabindex="-1">Evidencia del asiento</h2><p>Revisa juntos los movimientos del mismo asiento, su motivo de revisión y la decisión sugerida para el seguimiento.</p></div><button type="button" class="button" id="go-queue">Volver a bandeja</button></div>
+      <div id="detail"></div>
+    </section>
+    <p class="footnote">Los importes están en MXN. Un aviso ordena el trabajo y pide revisión contable. El resultado de la revisión se sustenta en la evidencia que confirme auditoría.</p>
+    <noscript><p>Esta demostración necesita JavaScript para mostrar y filtrar los datos ficticios.</p></noscript>
+  </main>
+  <script>
+    'use strict';
+    const rubrics = {
+      'A-101': { name:'Efectivo', account:'A-101-05' },
+      'A-120': { name:'Partes relacionadas', account:'A-120-03' },
+      'A-141': { name:'Anticipo a proveedores', account:'A-141-09' },
+      'C-210': { name:'Ajustes de operación', account:'C-210-02' },
+    };
+    const units = { U01:'U01 · Unidad Bebidas', U02:'U02 · Unidad Comercio', U03:'U03 · Unidad Logística' };
+    const originLabels = { far:'FAR', fuera:'Fuera de FAR', unknown:'Sin clasificar' };
+    const rows = [
+      ['U01','00469','2026-10-15','far',184000,[['C-210',184000]]],
+      ['U01','00512','2026-11-01','fuera',18000,[['A-101',18000]]],
+      ['U01','00518','2026-11-05','fuera',72000,[['A-101',72000]]],
+      ['U01','00526','2026-11-07','far',131000,[['C-210',131000]]],
+      ['U01','00531','2026-11-10','fuera',148000,[['A-101',140000],['A-141',8000]]],
+      ['U01','00549','2026-11-14','fuera',24000,[['A-120',24000]]],
+      ['U01','00553','2026-11-16','unknown',23000,[['A-101',23000]]],
+      ['U02','00811','2026-10-25','far',213000,[['C-210',213000]]],
+      ['U02','00823','2026-11-02','far',168000,[['C-210',168000]]],
+      ['U02','00827','2026-11-04','fuera',124000,[['A-141',124000]]],
+      ['U02','00833','2026-11-08','far',74000,[['C-210',74000]]],
+      ['U02','00839','2026-11-11','fuera',11000,[['A-120',11000]]],
+      ['U02','00841','2026-11-17','far',91000,[['C-210',91000]]],
+      ['U03','00402','2026-10-27','far',72000,[['C-210',72000]]],
+      ['U03','00414','2026-11-05','far',62000,[['C-210',62000]]],
+      ['U03','00423','2026-11-13','fuera',8500,[['A-141',8500]]],
+      ['U03','00436','2026-11-18','unknown',12600,[['A-120',12600]]],
+      ['U03','00439','2026-11-19','far',44500,[['C-210',44500]]],
+    ];
+    const cases = rows.map(([unit,doc,date,origin,amount,counterparts]) => ({
+      id:unit + ' / ' + date.slice(0,4) + ' / ' + doc,
+      unit,doc,date,origin,amount,counterparts,target:'G-510-01',
+    }));
+    const mxn = new Intl.NumberFormat('es-MX',{ style:'currency',currency:'MXN',maximumFractionDigits:0 });
+    const percent = new Intl.NumberFormat('es-MX',{ style:'percent',maximumFractionDigits:1 });
+    const day = new Intl.DateTimeFormat('es-MX',{ day:'numeric',month:'short',timeZone:'UTC' });
+    const byId = id => document.getElementById(id);
+    const selectors = { unit:byId('unit'),month:byId('month'),origin:byId('origin') };
+    const reviews = new Map();
+    let selectedCase;
+    let selectedRubric;
+
+    function fillOptions(select,label,values) {
+      select.add(new Option(label,''));
+      for (const [value,name] of Object.entries(values)) select.add(new Option(name,value));
+    }
+    fillOptions(selectors.unit,'Todas',units);
+    fillOptions(selectors.month,'Todos',{ '2026-10':'Octubre 2026','2026-11':'Noviembre 2026' });
+    fillOptions(selectors.origin,'Todos',originLabels);
+
+    function visibleCases() {
+      return cases.filter(item =>
+        (!selectors.unit.value || item.unit === selectors.unit.value) &&
+        (!selectors.month.value || item.date.startsWith(selectors.month.value)) &&
+        (!selectors.origin.value || item.origin === selectors.origin.value)
+      );
+    }
+
+    function caseState(id) {
+      return reviews.get(id)?.status ?? 'Por revisar';
+    }
+
+    function reviewReason(item) {
+      if (item.origin === 'unknown') return { rank:0,label:'Calidad de datos',tone:'datos',reason:'Confirmar el origen del asiento.' };
+      const codes = new Set(item.counterparts.map(line => line[0]));
+      const lookback = 29 * 86400000;
+      const current = Date.parse(item.date);
+      const counts = [...codes].map(code => cases.filter(past => past.origin === 'fuera' && past.unit === item.unit &&
+        past.target === item.target && Date.parse(past.date) <= current && Date.parse(past.date) >= current - lookback &&
+        past.counterparts.some(line => line[0] === code)).length);
+      const frequency = Math.max(...counts);
+      const highAmount = item.amount >= 100000;
+      const repeated = frequency >= 3;
+      const amountReason = highAmount ? 'Importe ≥ $100,000.' : '';
+      const repeatedReason = repeated ? frequency + ' asientos en el mismo rubro en 30 días.' : '';
+      const reason = [amountReason,repeatedReason].filter(Boolean).join(' ') || 'Contraparte registrada fuera de FAR.';
+      if (highAmount && repeated) return { rank:3,label:'Alta',tone:'alta',reason };
+      if (highAmount || repeated) return { rank:2,label:'Media',tone:'media',reason };
+      return { rank:1,label:'Base',tone:'base',reason };
+    }
+
+    function summarizeRubrics(data) {
+      const groups = new Map();
+      for (const item of data.filter(item => item.origin === 'fuera')) {
+        for (const [code,amount] of item.counterparts) {
+          if (!groups.has(code)) groups.set(code,{ code,ids:new Set(),lines:0,amount:0 });
+          const group = groups.get(code);
+          group.ids.add(item.id);
+          group.lines += 1;
+          group.amount += Math.abs(amount);
+        }
+      }
+      return [...groups.values()].sort((a,b) => b.amount - a.amount || a.code.localeCompare(b.code));
+    }
+
+    function setCards(data) {
+      const far = data.filter(item => item.origin === 'far').length;
+      const outside = data.filter(item => item.origin === 'fuera').length;
+      const unknown = data.length - far - outside;
+      const identified = far + outside;
+      const analyzedAmount = data.filter(item => item.origin === 'fuera').reduce((total,item) => total + item.amount,0);
+      const cards = [
+        ['Asientos en el corte',data.length,'Identificadores distintos'],
+        ['Fuera de FAR',identified ? percent.format(outside / identified) : '—',outside + ' de ' + identified + ' con origen identificado'],
+        ['Importe fuera de FAR',mxn.format(analyzedAmount),'Línea de la cuenta del reto por asiento'],
+        ['Origen por confirmar',unknown,data.length ? percent.format(unknown / data.length) + ' del corte' : 'Sin asientos en el corte'],
+      ];
+      byId('cards').innerHTML = cards.map(([name,value,note]) =>
+        '<div class="card"><dt>' + name + '</dt><dd>' + value + '</dd><p>' + note + '</p></div>'
+      ).join('');
+      const items = [['far',far],['fuera',outside],['unknown',unknown]];
+      byId('stack').innerHTML = items.map(([key,value]) => '<span class="tone-' + key + '" style="width:' + (data.length ? 100 * value / data.length : 0) + '%"></span>').join('');
+      byId('legend').innerHTML = items.map(([key,value]) => '<li><span class="dot tone-' + key + '" aria-hidden="true"></span><span>' + originLabels[key] + '</span><strong>' + value + '</strong></li>').join('');
+    }
+
+    function setRubrics(groups) {
+      const chart = groups.slice(0,4);
+      const max = chart[0]?.amount ?? 1;
+      byId('top-rubrics').innerHTML = chart.length ? chart.map(group =>
+        '<div class="plot-row"><button type="button" data-rubric="' + group.code + '">' + group.code + ' · ' + rubrics[group.code].name +
+        '</button><span class="plot-track" aria-hidden="true"><span style="width:' + (100 * group.amount / max) + '%"></span></span><span class="measure">' + mxn.format(group.amount) + '</span></div>'
+      ).join('') : '<p class="empty">Este corte no contiene contrapartes fuera de FAR.</p>';
+      byId('rubrics-body').innerHTML = groups.length ? groups.map(group =>
+        '<tr><td><button type="button" class="text-button" data-rubric="' + group.code + '">' + group.code + ' · ' + rubrics[group.code].name +
+        '</button></td><td>' + group.ids.size + '</td><td>' + group.lines + '</td><td class="amount">' + mxn.format(group.amount) + '</td></tr>'
+      ).join('') : '<tr><td colspan="4" class="empty">Sin contrapartes fuera de FAR en la selección actual.</td></tr>';
+    }
+
+    function setQueue(data) {
+      const filterState = byId('review-filter').value;
+      const queue = data.filter(item => item.origin !== 'far' &&
+        (!selectedRubric || item.origin === 'fuera' && item.counterparts.some(line => line[0] === selectedRubric)) &&
+        (!filterState || caseState(item.id) === filterState)
+      ).map(item => ({ item,priority:reviewReason(item) }))
+        .sort((a,b) => b.priority.rank - a.priority.rank || b.item.amount - a.item.amount || a.item.id.localeCompare(b.item.id));
+      const label = queue.length === 1 ? 'caso visible' : 'casos visibles';
+      byId('queue-caption').innerHTML = '<strong>' + queue.length + ' ' + label + '</strong>' +
+        (selectedRubric ? ' · ' + selectedRubric + ' <button type="button" class="text-button" id="clear-rubric">Quitar rubro</button>' : '');
+      byId('queue-body').innerHTML = queue.length ? queue.map(({ item,priority }) =>
+        '<tr><td><button type="button" class="text-button" data-case="' + item.id + '">' + item.id + '</button><span class="row-note">' + day.format(new Date(item.date)) + ' · ' + originLabels[item.origin] + '</span></td>' +
+        '<td>' + item.counterparts.map(line => line[0]).join(', ') + '</td><td class="amount">' + mxn.format(item.amount) + '</td><td><span class="pill pill-' + priority.tone + '">' + priority.label +
+        '</span><span class="row-note">' + priority.reason + '</span></td><td>' + caseState(item.id) + '</td></tr>'
+      ).join('') : '<tr><td colspan="5" class="empty">No hay casos con estos filtros. Prueba otro periodo, origen o estado.</td></tr>';
+    }
+
+    function setDetail() {
+      const item = visibleCases().find(candidate => candidate.id === selectedCase);
+      if (!item) {
+        selectedCase = undefined;
+        byId('detail').innerHTML = '<p class="panel empty">Elige un identificador en la bandeja para abrir sus líneas y practicar el seguimiento.</p>';
+        return;
+      }
+      const priority = reviewReason(item);
+      const lines = [{ account:item.target,type:'Cuenta del reto',debit:item.amount,credit:0 }].concat(item.counterparts.map(([code,amount]) =>
+        ({ account:rubrics[code].account,type:rubrics[code].name,debit:0,credit:amount })
+      ));
+      const total = lines.reduce((sum,line) => sum + line.debit - line.credit,0);
+      const reviewStates = ['Por revisar','Solicitar soporte','Escalar revisión','Cerrar con soporte'];
+      byId('detail').innerHTML = '<div class="case-grid"><article class="panel"><header class="case-heading"><h3>' + item.id + '</h3><span class="pill pill-' + priority.tone + '">' + priority.label + '</span></header>' +
+        '<p class="description">' + priority.reason + '</p><dl class="detail-meta"><div><dt>Sociedad</dt><dd>' + units[item.unit] + '</dd></div><div><dt>Fecha contable</dt><dd>' + day.format(new Date(item.date)) + '</dd></div><div><dt>Origen</dt><dd>' + originLabels[item.origin] + '</dd></div></dl>' +
+        '<div class="table-scroll" tabindex="0" role="region" aria-label="Líneas del asiento de muestra"><table><thead><tr><th scope="col">Línea</th><th scope="col">Cuenta</th><th scope="col">Concepto</th>' +
+        '<th scope="col" class="amount">Cargo</th><th scope="col" class="amount">Abono</th></tr></thead><tbody>' + lines.map((line,index) => '<tr><td>' + (index+1) + '</td><td><code>' + line.account + '</code></td><td>' + line.type + '</td><td class="amount">' + (line.debit ? mxn.format(line.debit) : '—') + '</td><td class="amount">' + (line.credit ? mxn.format(line.credit) : '—') + '</td></tr>').join('') + '</tbody></table></div>' +
+        '<p class="guidance">Saldo del asiento de muestra <strong>' + mxn.format(total) + '</strong>. El saldo y los importes se pueden cotejar contra la fuente en el entorno autorizado.</p></article>' +
+        '<aside class="panel"><h3>Seguimiento de auditoría</h3><p class="description">Registra qué pedirías para sustentar la decisión. Este registro sirve para practicar el flujo.</p>' +
+        '<form id="review-form" class="review-form"><label class="field">Decisión<select id="review-status">' + reviewStates.map(state => '<option>' + state + '</option>').join('') + '</select></label>' +
+        '<label class="field">Motivo<textarea id="review-note" rows="3" maxlength="240" placeholder="Ej. Solicitar soporte del pago" required></textarea></label>' +
+        '<button type="submit" class="button primary">Guardar en la demo</button><p class="decision-result" id="decision-result" role="status"></p></form></aside></div>';
+      byId('review-status').value = caseState(item.id);
+      byId('review-note').value = reviews.get(item.id)?.note ?? '';
+    }
+
+    function redraw() {
+      const data = visibleCases();
+      byId('scope').textContent = data.length + (data.length === 1 ? ' asiento en el corte' : ' asientos en el corte');
+      setCards(data);
+      setRubrics(summarizeRubrics(data));
+      setQueue(data);
+      setDetail();
+    }
+
+    function show(view,{ focus=false }={}) {
+      for (const button of document.querySelectorAll('[data-view]')) {
+        const active = button.dataset.view === view;
+        button.setAttribute('aria-pressed',String(active));
+        byId(button.dataset.view).hidden = !active;
+      }
+      if (focus) byId(view + '-title').focus();
+    }
+
+    byId('filters').addEventListener('change',redraw);
+    byId('filters').addEventListener('reset',() => window.setTimeout(() => {
+      selectedRubric = undefined;
+      byId('review-filter').value = '';
+      redraw();
+    },0));
+    byId('review-filter').addEventListener('change',() => setQueue(visibleCases()));
+    document.addEventListener('click',event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      if (button.dataset.view) show(button.dataset.view,{ focus:true });
+      if (button.dataset.rubric) {
+        selectedRubric = button.dataset.rubric;
+        byId('review-filter').value = '';
+        setQueue(visibleCases());
+        show('bandeja',{ focus:true });
+      }
+      if (button.dataset.case) {
+        selectedCase = button.dataset.case;
+        setDetail();
+        show('detalle',{ focus:true });
+      }
+      if (button.id === 'clear-rubric') {
+        selectedRubric = undefined;
+        setQueue(visibleCases());
+        byId('bandeja-title').focus();
+      }
+      if (button.id === 'go-queue') show('bandeja',{ focus:true });
+    });
+    document.addEventListener('submit',event => {
+      event.preventDefault();
+      if (event.target.id !== 'review-form' || !selectedCase) return;
+      if (!byId('review-note').value.trim()) {
+        byId('decision-result').textContent = 'Escribe un motivo para la decisión.';
+        return;
+      }
+      reviews.set(selectedCase,{ status:byId('review-status').value,note:byId('review-note').value.trim() });
+      setQueue(visibleCases());
+      byId('decision-result').textContent = 'Seguimiento guardado en esta demostración.';
+    });
+    redraw();
+  </script>
+</body>
+</html>

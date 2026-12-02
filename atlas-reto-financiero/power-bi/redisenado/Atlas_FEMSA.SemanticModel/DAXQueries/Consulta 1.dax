@@ -1,0 +1,9 @@
+EVALUATE
+ROW(
+    "Lineas", COUNTROWS('Lineas'),
+    "Asientos", [Asientos del piloto],
+    "Evaluaciones", COUNTROWS('Evaluaciones'),
+    "Asientos con aviso", [Asientos con aviso],
+    "En revision", [Asientos en revisión],
+    "Prioridad alta", [Prioridad alta]
+)

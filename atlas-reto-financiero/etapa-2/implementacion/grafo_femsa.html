@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Conexiones contables · Piloto FEMSA</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f0e8;
+      --surface: #fdfbf6;
+      --ink: #252923;
+      --muted: #596055;
+      --forest: #284a40;
+      --forest-dark: #213b33;
+      --sage: #e5eee6;
+      --line: #d9d8ca;
+      --rust: #973e2a;
+      --tint: #f0dfd2;
+      --shadow: 0 15px 48px #29281e0b;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.5 system-ui, sans-serif; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.08; }
+    h1, h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; }
+    h1 { font-size: clamp(2.75rem, 6.8vw, 5.35rem); letter-spacing: -.054em; }
+    h2 { font-size: clamp(1.9rem, 3.15vw, 2.7rem); letter-spacing: -.038em; }
+    h3 { font-size: 1.32rem; }
+    a { color: var(--forest); text-decoration-color: #78968a; text-underline-offset: .18em; }
+    button, select, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid #b76b41; outline-offset: 4px; }
+    .wrap { width: min(1376px, calc(100% - 88px)); margin-inline: auto; }
+    .eyebrow { text-transform: uppercase; font-size: .7rem; font-weight: 770; letter-spacing: .115em; }
+    .masthead { padding: 23px 0; border-bottom: 1px solid var(--line); }
+    .masthead .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .masthead .eyebrow { color: var(--forest); }
+    .stamp { font-size: .8rem; color: var(--muted); }
+    .intro { padding: clamp(27px, 5vw, 64px) 0 34px; }
+    .intro p { max-width: 66ch; margin-top: 15px; font-size: clamp(1rem, 1.65vw, 1.22rem); color: var(--muted); }
+    .intro .stamp { display: block; margin-top: 16px; color: var(--forest); font-weight: 690; }
+    .overview { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); border-block: 1px solid var(--line); margin: 0 0 24px; }
+    .overview div { border-inline-start: 1px solid var(--line); padding: 12px 16px; }
+    .overview div:first-child { border-inline-start: 0; padding-inline-start: 0; }
+    .overview strong { display: block; font: 400 clamp(1.4rem,3vw,2.2rem)/1.1 Georgia, serif; color: var(--forest); }
+    .overview span { display: block; color: var(--muted); font-size: .8rem; margin-top: 5px; }
+    .overview small { display: block; color: var(--muted); font-size: .73rem; margin-top: 3px; }
+    .explorer { display: grid; grid-template-columns: minmax(0, 2.08fr) minmax(270px, 1fr); gap: 14px; align-items: stretch; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 17px; box-shadow: var(--shadow); min-width: 0; }
+    .network { padding: clamp(17px, 2.6vw, 29px) clamp(15px, 2.5vw, 27px) 18px; }
+    .network-top { display: flex; align-items: start; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .network-top p { color: var(--muted); margin-top: 7px; font-size: .86rem; }
+    .controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-top: 18px; }
+    .controls label { display: grid; gap: 4px; color: var(--muted); font-size: .77rem; font-weight: 680; min-width: 0; }
+    select, input { background: #fffdf8; border: 1px solid #bdbfb3; padding: .44rem .72rem; border-radius: 6px; font-size: .86rem; }
+    #rules { max-width: 247px; }
+    .ghost { border: 1px solid #bdbfb3; background: var(--surface); color: var(--forest-dark); border-radius: 6px; padding: .43rem .72rem; font-size: .84rem; }
+    .ghost:hover { background: var(--sage); }
+    .canvas-heading { display: grid; grid-template-columns: 1fr 1fr; margin-top: 20px; padding: 0 3px 6px; color: var(--muted); border-bottom: 1px solid var(--line); }
+    .canvas-heading span:last-child { text-align: right; }
+    .diagram { position: relative; display: grid; grid-template-columns: minmax(116px, 31%) minmax(34px, 1fr) minmax(116px, 31%); min-height: 222px; padding: 12px 0; }
+    #connections { position: absolute; width: 100%; height: 100%; inset: 0; }
+    .nodes { display: flex; flex-direction: column; justify-content: space-evenly; gap: 12px; z-index: 1; pointer-events: none; }
+    .nodes:last-child { grid-column: 3; }
+    .node { position: relative; display: block; text-align: left; color: var(--forest-dark); background: #f2f4eb; border: 1px solid #bdccbf; border-radius: 6px; padding: 8px 10px; font-size: .88rem; font-weight: 690; line-height: 1.23; pointer-events: auto; overflow-wrap: anywhere; }
+    .nodes:first-of-type .node { text-align: right; }
+    .node:hover, .node[aria-pressed="true"] { background: var(--sage); border-color: #648879; }
+    .node.in-pair { color: var(--rust); background: #fcf1e7; border-color: #bd7a60; }
+    .legend { display: flex; flex-wrap: wrap; column-gap: 17px; row-gap: 4px; align-items: center; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: .78rem; }
+    .legend span { display: inline-flex; gap: 7px; align-items: center; }
+    .legend i { display: inline-block; width: 17px; height: 4px; border-radius: 3px; background: #729085; }
+    .legend i.active { background: var(--rust); }
+    .empty { display: grid; place-content: center; text-align: center; background: var(--sage); color: var(--forest-dark); min-height: 222px; padding: 25px; font-size: .95rem; }
+    .aside { background: var(--forest-dark); color: #fffdf7; border-color: var(--forest-dark); padding: clamp(19px, 2.8vw, 30px); }
+    .aside .eyebrow { color: #d2dfd2; margin-bottom: 13px; }
+    #pair-title { font-size: clamp(1.63rem, 2.9vw, 2.62rem); overflow-wrap: anywhere; margin-bottom: 12px; }
+    #pair-desc { color: #d7e2d9; font-size: .91rem; }
+    .metrics { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin: 20px 0 13px; }
+    .metrics div { padding: 10px 9px 10px 0; border-top: 1px solid #668277; }
+    .metrics dt { color: #dce5da; font-size: .76rem; min-height: 2.3em; line-height: 1.22; }
+    .metrics dd { margin: 5px 0 0; font-size: clamp(1.32rem,2.6vw,2.15rem); font-variant-numeric: tabular-nums; line-height: 1.08; }
+    #pair-note { font-size: .81rem; line-height: 1.48; color: #dde6db; }
+    .prefixes { border-top: 1px solid #668277; margin-top: 15px; padding-top: 11px; }
+    .prefixes h3 { font-size: .87rem; color: #fffdf7; }
+    .prefixes ul { margin: 7px 0 0; padding: 0; list-style: none; }
+    .prefixes li { color: #dde6db; font-size: .78rem; margin: 4px 0; }
+    .list-panel { margin-top: 14px; padding: clamp(18px, 3vw, 30px); }
+    .section-heading { display: flex; justify-content: space-between; align-items: start; gap: 13px; flex-wrap: wrap; margin-bottom: 17px; }
+    .section-heading p { margin-top: 5px; color: var(--muted); font-size: .88rem; max-width: 72ch; }
+    .scroll-table { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: .86rem; font-variant-numeric: tabular-nums; }
+    thead { background: var(--sage); color: var(--forest-dark); }
+    th, td { border-bottom: 1px solid var(--line); padding: 11px 10px; vertical-align: top; }
+    .num { text-align: right; white-space: nowrap; }
+    .row-highlight { background: #fbefe2; }
+    .select-edge { display: block; background: none; padding: 0; border: 0; color: var(--forest); font-size: inherit; font-weight: 690; text-align: left; text-decoration: underline; text-decoration-color: #98ada3; text-underline-offset: .2em; }
+    .select-edge:hover { color: var(--rust); }
+    .table-note { margin-top: 10px; color: var(--muted); font-size: .78rem; }
+    .iqr-head { align-items: end; }
+    .find { display: grid; color: var(--muted); gap: 3px; font-size: .77rem; }
+    #iqr-search { width: min(240px,70vw); }
+    #iqr-table { min-width: 800px; }
+    .status { display: block; margin-top: 3px; color: var(--muted); font-size: .75rem; }
+    #more-iqr { margin-top: 14px; }
+    .how { margin: 16px 0 30px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 12px 17px; }
+    summary { cursor: pointer; color: var(--forest); font-weight: 730; }
+    .how ul { padding-left: 23px; margin: 9px 0 0; color: var(--muted); font-size: .89rem; }
+    .how li + li { margin-top: 6px; }
+    footer { color: var(--muted); font-size: .8rem; border-top: 1px solid var(--line); padding: 15px 0 24px; }
+    @media (max-width: 900px) {
+      .wrap { width: min(1376px, calc(100% - 32px)); }
+      .explorer { grid-template-columns: minmax(0, 1.65fr) minmax(215px, 1fr); }
+    }
+    @media (max-width: 710px) {
+      .explorer { grid-template-columns: minmax(0, 1fr); }
+      .diagram { grid-template-columns: minmax(104px, 31%) minmax(30px,1fr) minmax(104px, 31%); }
+      .node { font-size: .8rem; padding: 7px 8px; }
+      .stamp { text-align: right; }
+      .intro .stamp { text-align: left; }
+      .controls label, select { max-width: 100%; }
+      .overview { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .overview div:nth-child(3) { border-inline-start: 0; padding-inline-start: 0; }
+      .overview div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      .node, .select-edge { transition: background-color 110ms ease, color 110ms ease; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead"><div class="wrap">
+    <span class="eyebrow">Auditoría contable de FEMSA</span>
+    <span class="stamp" id="sample-label">Muestra académica</span>
+  </div></header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">Conexiones contables</h1>
+      <p>Explora qué familias aparecen en el mismo asiento. Distingue las conexiones nuevas de los importes altos frente a un historial comparable.</p>
+      <span class="stamp" id="reference-period">Enero a agosto de 2026 como referencia · Septiembre de 2026 para revisión</span>
+    </section>
+    <noscript><p class="empty">Activa JavaScript para explorar las relaciones y los umbrales.</p></noscript>
+    <section class="overview" id="overview" aria-label="Conteos de asientos distintos en el periodo de revisión" hidden></section>
+    <div class="explorer" id="explorer" hidden>
+      <section class="panel network" aria-labelledby="network-title">
+        <div class="network-top"><div>
+          <h2 id="network-title">Relaciones entre familias</h2>
+          <p id="graph-summary" role="status"></p>
+        </div></div>
+        <div class="controls">
+          <label>Regla contable<select id="rules"><option value="">Todas las relaciones</option><option value="__defined">R01 a R05</option></select></label>
+          <label>Mostrar<select id="mode">
+            <option value="count">Todos los asientos</option>
+            <option value="unusual">Con importe atípico (IQR)</option>
+            <option value="empirical">Cola histórica 1%</option>
+            <option value="novel">Con relación nueva</option>
+            <option value="rare">Con vínculo raro</option>
+            <option value="ambiguous">Con más de dos líneas</option>
+          </select></label>
+          <button type="button" id="reset" class="ghost">Restablecer vista</button>
+        </div>
+        <div class="canvas-heading eyebrow" id="diagram-heading"><span>Familia en el debe</span><span>Familia en el haber</span></div>
+        <div class="diagram" id="diagram">
+          <canvas id="connections" aria-hidden="true"></canvas>
+          <div class="nodes" id="debit" role="group" aria-label="Familias del debe"></div>
+          <div class="nodes" id="credit" role="group" aria-label="Familias del haber"></div>
+        </div>
+        <p id="graph-empty" class="empty" hidden></p>
+        <div class="legend" id="legend"><span><i></i>Grosor según el conteo elegido</span><span><i class="active"></i>Conexión seleccionada</span></div>
+      </section>
+      <aside class="panel aside" aria-labelledby="pair-title" aria-live="polite">
+        <p class="eyebrow" id="pair-tag">Lectura de la conexión</p>
+        <h2 id="pair-title">Selecciona una relación</h2>
+        <p id="pair-desc"></p>
+        <dl class="metrics" id="pair-metrics">
+          <div><dt>Asientos en esta relación</dt><dd id="total-cases">—</dd></div>
+          <div><dt>Con importe atípico (IQR)</dt><dd id="amount-cases">—</dd></div>
+          <div><dt>Con relación nueva</dt><dd id="new-cases">—</dd></div>
+          <div><dt>Con más de dos líneas</dt><dd id="multiline-cases">—</dd></div>
+          <div id="rare-metric" hidden><dt>Con vínculo raro</dt><dd id="rare-cases">—</dd></div>
+          <div id="empirical-metric" hidden><dt>Cola histórica 1%</dt><dd id="empirical-cases">—</dd></div>
+        </dl>
+        <p id="pair-note"></p>
+        <div class="prefixes" id="prefixes" hidden><h3>Prefijos más frecuentes</h3><ul id="prefix-list"></ul></div>
+      </aside>
+    </div>
+    <p id="load-failure" class="empty">No se encontraron datos del piloto. Abre el HTML en la misma carpeta que grafo_femsa_datos.js.</p>
+
+    <section class="panel list-panel" id="edges-panel" aria-labelledby="edges-title" hidden>
+      <div class="section-heading"><div><h2 id="edges-title">Detalle por relación</h2><p>Selecciona una fila para identificar su conexión en el grafo.</p></div><a href="#network-title">Volver al grafo</a></div>
+      <div class="scroll-table" tabindex="0" role="region" aria-label="Tabla de relaciones contables">
+        <table>
+          <thead><tr><th scope="col">Debe y haber</th><th scope="col">Regla</th><th scope="col" class="num">Asientos</th><th scope="col" class="num">Comparables con IQR</th><th scope="col" class="num">Atípicos IQR</th><th scope="col" class="num">Relación nueva</th><th scope="col" class="num">Vínculo raro</th><th scope="col" class="num">Cola histórica 1%</th><th scope="col" class="num">Más de 2 líneas</th></tr></thead>
+          <tbody id="edges-table"></tbody>
+        </table>
+      </div>
+      <p class="table-note">Cada fila cuenta asientos distintos dentro de su relación. Un mismo asiento puede aparecer en varias filas.</p>
+    </section>
+
+    <section class="panel list-panel" id="iqr-panel" aria-labelledby="iqr-title" hidden>
+      <div class="section-heading iqr-head"><div>
+        <h2 id="iqr-title">Umbrales de importe</h2>
+        <p>Q1 y Q3 delimitan la mitad central del historial. La diferencia Q3 − Q1 es el rango intercuartílico (IQR). El límite superior se calcula con Q3 + 1.5 × IQR.</p>
+      </div><label class="find">Buscar grupo <input id="iqr-search" type="search" placeholder="Sociedad, moneda o relación"></label></div>
+      <div class="scroll-table" tabindex="0" role="region" aria-label="Tabla de grupos de comparación IQR">
+        <table id="iqr-table">
+          <thead><tr><th scope="col">Grupo de comparación</th><th class="num" scope="col">Histórico</th><th class="num" scope="col">Casos del periodo</th><th class="num" scope="col">Q1</th><th class="num" scope="col">Q3</th><th class="num" scope="col">Límite superior</th><th class="num" scope="col">Atípicos IQR</th><th class="num" scope="col">Sobre Q3 + 3 IQR</th><th class="num" scope="col">Cola histórica 1%</th></tr></thead>
+          <tbody id="iqr-rows"></tbody>
+        </table>
+      </div>
+      <p id="iqr-count" class="table-note" aria-live="polite"></p>
+      <button type="button" class="ghost" id="more-iqr" hidden>Ver más grupos</button>
+    </section>
+
+    <details class="how" id="method" hidden>
+      <summary>Cómo interpretar las señales</summary>
+      <ul id="method-list">
+        <li><strong>Grafo.</strong> Una línea une familias de lados opuestos que coexisten en un asiento. En un asiento con varias líneas, la contraparte es una candidata a comprobar con soporte contable.</li>
+        <li><strong>Relación nueva.</strong> La conexión se vio en el periodo revisado y estuvo ausente del historial comparable. Su novedad depende de la sociedad, moneda y relación.</li>
+        <li><strong>Importe atípico.</strong> El importe superó el umbral de su grupo comparable. Los grupos sin referencia suficiente se muestran aparte.</li>
+        <li><strong>Vínculo raro.</strong> La relación existía en el histórico y representaba hasta 1% de los asientos comparables con esa familia en el debe.</li>
+        <li><strong>Cola histórica 1%.</strong> Ordena los importes frente a su historial y señala los que caen en la cola alta, considerando los empates. Puede coincidir con la señal IQR.</li>
+        <li><strong>Revisión.</strong> Confirma la operación y su soporte antes de decidir si procede dar seguimiento. Las señales son puntos de partida para la auditoría.</li>
+      </ul>
+    </details>
+  </main>
+  <footer><div class="wrap">Detalle agregado de la muestra académica. Una señal ayuda a elegir qué investigar.</div></footer>
+  <script src="grafo_femsa_datos.js"></script>
+  <script>
+    (() => {
+      const input = window.FEMSA_GRAFO;
+      if (!input || !Array.isArray(input.edges) || !Array.isArray(input.iqr)) return;
+
+      const byId = (id) => document.getElementById(id);
+      const fmt = new Intl.NumberFormat('es-MX', { maximumFractionDigits: 2 });
+      const text = (value) => String(value ?? '').trim();
+      const number = (value) => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value)) ? Number(value) : null;
+      const show = (value) => number(value) === null ? '—' : fmt.format(Number(value));
+      const normalized = (value) => text(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const day = new Intl.DateTimeFormat('es-MX', {dateStyle:'medium', timeZone:'UTC'});
+      const date = (value, previous = false) => {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(text(value))) return '';
+        const result = new Date(`${value}T00:00:00Z`);
+        if (Number.isNaN(result.getTime())) return '';
+        if (previous) result.setUTCDate(result.getUTCDate() - 1);
+        return day.format(result);
+      };
+      const showState = {
+        eligible: 'Histórico comparable', ok: 'Histórico comparable', calibrado: 'Histórico comparable',
+        insufficient: 'Pocos casos en el histórico', insufficient_history: 'Pocos casos en el histórico',
+        zero_iqr: 'Histórico sin dispersión intercuartil', no_history: 'Sin historial comparable',
+        insufficient_baseline: 'Pocos casos en el histórico', sin_historial: 'Sin historial comparable',
+        reference_ready: 'Histórico comparable', comparable: 'Histórico comparable'
+      };
+      const familyText = {
+        efectivo: 'Efectivo y equivalentes', ingreso: 'Ingresos', ingresos: 'Ingresos',
+        gasto: 'Gastos', gastos: 'Gastos', activo: 'Activos', activos: 'Activos',
+        pasivo: 'Pasivos', pasivos: 'Pasivos', provision: 'Provisiones', provisiones: 'Provisiones'
+      };
+      const family = (value) => familyText[normalized(value)] || text(value);
+      const meta = input.meta || {};
+      const labels = {
+        R01: 'Efectivo e ingresos', R02: 'Efectivo y gastos', R03: 'Activo y gastos',
+        R04: 'Pasivo o provisiones e ingresos', R05: 'Activo y provisiones',
+      };
+      if (meta.rules && !Array.isArray(meta.rules) && typeof meta.rules === 'object') {
+        for (const [code, item] of Object.entries(meta.rules)) labels[code] = text(item?.label ?? item?.nombre ?? item) || code;
+      }
+      const ruleTitle = (code) => labels[code] || code;
+      const edges = input.edges.map((item, id) => {
+        const comparable = number(item.comparable ?? item.scored ?? item.eligible);
+        const empiricalComparable = number(item.empirical_comparable);
+        return {
+          id: String(id), source: family(item.source ?? item.familia_debe), target: family(item.target ?? item.familia_haber),
+          rule: text(item.rule ?? item.regla ?? item.regla_id), count: number(item.count ?? item.asientos),
+          unusual: comparable === 0 ? null : number(item.unusual ?? item.iqr_outliers), novel: number(item.novel ?? item.relacion_nueva),
+          ambiguous: number(item.ambiguous ?? item.multilinea), comparable,
+          rare: number(item.rare), empirical: empiricalComparable === 0 ? null : number(item.empirical), overlap: number(item.both_amount_methods),
+          prefixes: Array.isArray(item.prefixes) ? item.prefixes.filter(p => p && text(p.side) && text(p.name)) : [],
+        };
+      }).filter(item => item.source && item.target && item.rule && item.count > 0);
+      const labelCohort = (row) => {
+        const label = text(row.cohort ?? row.grupo) || [row.society ?? row.sociedad, [family(row.source), family(row.target)].filter(Boolean).join(' a ')].filter(Boolean).join(' · ');
+        const currency = text(row.currency ?? row.moneda);
+        return currency && !label.split(/[ /·|,]+/).includes(currency) ? `${label} · ${currency}` : label;
+      };
+      const iqr = input.iqr.map((row) => ({
+        cohort: labelCohort(row),
+        rule: text(row.rule ?? row.regla), status: text(row.status ?? row.estado),
+        n: number(row.n ?? row.baseline), scored: number(row.scored ?? row.evaluados),
+        q1: number(row.q1), q3: number(row.q3), upper: number(row.upper ?? row.limite_superior),
+        outliers: number(row.outliers ?? row.atipicos), outliers3: number(row.outliers3 ?? row.extremos),
+        empirical: number(row.empiricalOutliers ?? row.empirical),
+      })).sort((a, b) => (b.outliers ?? -1) - (a.outliers ?? -1) || (b.scored ?? -1) - (a.scored ?? -1));
+
+      const main = byId('explorer');
+      const diagram = byId('diagram');
+      const canvas = byId('connections');
+      const ruleFilter = byId('rules');
+      const modeFilter = byId('mode');
+      const debit = byId('debit');
+      const credit = byId('credit');
+      const search = byId('iqr-search');
+      const drawing = canvas.getContext('2d');
+      const rules = Array.from(new Set(edges.map(edge => edge.rule))).sort();
+      const definedRule = (code) => /^R0[1-5]$/.test(code);
+      const matchRule = (code, filter) => !filter || (filter === '__defined' ? definedRule(code) : code === filter);
+      const initialRule = rules.some(definedRule) ? '__defined' : '';
+      const modes = { count: 'asientos', unusual: 'importes atípicos (IQR)', empirical: 'asientos en la cola histórica 1%', novel: 'relaciones nuevas', rare: 'vínculos raros', ambiguous: 'asientos con más de dos líneas' };
+      let limit = 10;
+      let selected = null;
+      let focusedNode = null;
+      let visible = [];
+      let lines = [];
+
+      function element(tag, value, className) {
+        const node = document.createElement(tag);
+        if (value !== null && value !== undefined) node.textContent = String(value);
+        if (className) node.className = className;
+        return node;
+      }
+
+      const addText = (id, value) => { byId(id).textContent = value; };
+
+      rules.forEach(rule => {
+        const option = element('option', labels[rule] ? `${rule} · ${ruleTitle(rule)}` : rule);
+        option.value = rule;
+        ruleFilter.append(option);
+      });
+      ruleFilter.value = initialRule;
+      ruleFilter.querySelector('option[value="__defined"]').hidden = !initialRule;
+
+      addText('sample-label', text(meta.label) || 'Muestra académica');
+      const period = meta.period ?? meta.periodLabel ?? meta.window;
+      if (typeof period === 'string' && text(period)) addText('reference-period', text(period));
+      else if (meta.timeline) {
+        const first = date(meta.timeline.start), lastHistory = date(meta.timeline.cut, true);
+        const firstReview = date(meta.timeline.cut), lastReview = date(meta.timeline.endExclusive, true);
+        if (first && lastHistory && firstReview && lastReview) addText('reference-period', `Histórico ${first} a ${lastHistory} · Revisión ${firstReview} a ${lastReview}`);
+      }
+      const notes = Array.isArray(meta.notes) ? meta.notes : [meta.notes];
+      const minimos = [];
+      if (number(meta.minimum) !== null) minimos.push(`El IQR requiere al menos ${show(meta.minimum)} asientos históricos por grupo.`);
+      if (number(meta.empiricalMinimum) !== null) minimos.push(`La cola histórica requiere al menos ${show(meta.empiricalMinimum)}.`);
+      if (minimos.length) byId('method-list').append(element('li', minimos.join(' ')));
+      notes.filter(item => typeof item === 'string' && text(item)).forEach(item => byId('method-list').append(element('li', item)));
+      const globalMetrics = [
+        ['count', 'Asientos con al menos un vínculo'], ['comparable', 'Asientos comparables con IQR'],
+        ['unusual', 'Asientos con importe atípico'], ['novel', 'Asientos con relación nueva'],
+      ];
+      if (meta.summary && globalMetrics.some(([key]) => number(meta.summary[key]) !== null)) {
+        const overview = byId('overview');
+        globalMetrics.forEach(([key, label]) => {
+          const box = element('div');
+          box.append(element('strong', show(meta.summary[key])), element('span', label));
+          if (key === 'count' && number(meta.transactions) !== null) box.append(element('small', `De ${show(meta.transactions)} asientos en el periodo`));
+          if (key === 'unusual' && number(meta.summary.empirical) !== null) box.append(element('small', `${show(meta.summary.empirical)} en la cola histórica 1%`));
+          if (key === 'novel' && number(meta.summary.rare) !== null) box.append(element('small', `${show(meta.summary.rare)} con vínculo raro`));
+          overview.append(box);
+        });
+        overview.hidden = false;
+      }
+      byId('load-failure').hidden = true;
+      for (const method of ['empirical', 'rare']) {
+        modeFilter.querySelector(`option[value="${method}"]`).hidden = !edges.some(edge => edge[method] !== null);
+      }
+      for (const id of ['explorer', 'edges-panel', 'iqr-panel', 'method']) byId(id).hidden = false;
+
+      function matchesFocus(edge) {
+        return !focusedNode || edge[focusedNode.key] === focusedNode.label;
+      }
+
+      function activeEdge() {
+        return visible.find(edge => edge.id === selected);
+      }
+
+      function selectEdge(edge) {
+        if (edge && !matchesFocus(edge)) focusedNode = null;
+        selected = edge ? edge.id : null;
+        updateSelection();
+      }
+
+      function renderDetail() {
+        const edge = activeEdge();
+        addText('pair-tag', edge ? `${edge.rule} · Lectura de la conexión` : 'Lectura de la conexión');
+        addText('pair-title', edge ? `${edge.source} con ${edge.target.toLocaleLowerCase('es')}` : 'Sin conexión seleccionada');
+        addText('pair-desc', edge ? `${edge.source} aparece en el debe y ${edge.target} en el haber.` : 'Cambia el filtro para explorar otra relación.');
+        byId('pair-metrics').hidden = !edge;
+        byId('prefixes').hidden = !edge?.prefixes.length;
+        byId('prefix-list').replaceChildren();
+        if (!edge) { addText('pair-note', ''); return; }
+        addText('total-cases', show(edge.count));
+        addText('amount-cases', show(edge.unusual));
+        addText('new-cases', show(edge.novel));
+        addText('multiline-cases', show(edge.ambiguous));
+        byId('rare-metric').hidden = edge.rare === null;
+        byId('empirical-metric').hidden = edge.empirical === null;
+        addText('rare-cases', show(edge.rare));
+        addText('empirical-cases', show(edge.empirical));
+        const counts = edge.comparable === null ? '' : `${show(edge.comparable)} de ${show(edge.count)} asientos tenían un importe comparable con IQR. `;
+        const agreement = edge.overlap > 0 ? `Ambos métodos de importe coincidieron en ${show(edge.overlap)} ${edge.overlap === 1 ? 'asiento' : 'asientos'}. ` : '';
+        addText('pair-note', `${counts}${agreement}En los asientos con varias líneas, comprueba la relación con el detalle contable en la fuente autorizada.`);
+        for (const side of ['Debe', 'Haber']) {
+          const chosen = edge.prefixes.filter(p => normalized(p.side) === normalized(side));
+          if (!chosen.length) continue;
+          const values = chosen.map(p => `${text(p.name)} (${show(p.count)})`).join(', ');
+          byId('prefix-list').append(element('li', `${side} · ${values}`));
+        }
+      }
+
+      function renderNodes() {
+        for (const [column, key] of [[debit, 'source'], [credit, 'target']]) {
+          const names = Array.from(new Set(visible.map(edge => edge[key]))).sort((a, b) => a.localeCompare(b, 'es'));
+          column.replaceChildren();
+          names.forEach(label => {
+            const button = element('button', label, 'node');
+            button.type = 'button';
+            button.dataset.family = label;
+            button.addEventListener('click', () => {
+              if (focusedNode?.key === key && focusedNode.label === label) focusedNode = null;
+              else focusedNode = { key, label };
+              const filtered = visible.filter(matchesFocus);
+              if (!filtered.some(edge => edge.id === selected)) selected = filtered[0]?.id ?? null;
+              updateSelection();
+            });
+            column.append(button);
+          });
+        }
+      }
+
+      function linkPoints(edge, bounds) {
+        const from = Array.from(debit.children).find(node => node.dataset.family === edge.source);
+        const to = Array.from(credit.children).find(node => node.dataset.family === edge.target);
+        if (!from || !to) return null;
+        const boxA = from.getBoundingClientRect();
+        const boxB = to.getBoundingClientRect();
+        const x1 = boxA.right - bounds.left;
+        const x2 = boxB.left - bounds.left;
+        const y1 = boxA.top + boxA.height / 2 - bounds.top;
+        const y2 = boxB.top + boxB.height / 2 - bounds.top;
+        const siblings = visible.filter(item => item.source === edge.source && item.target === edge.target);
+        const offset = (siblings.findIndex(item => item.id === edge.id) - (siblings.length - 1) / 2) * 14;
+        const middle = x1 + (x2 - x1) / 2;
+        return [{ x:x1, y:y1 }, { x:middle, y:y1 + offset }, { x:middle, y:y2 + offset }, { x:x2, y:y2 }];
+      }
+
+      function draw() {
+        if (!drawing || diagram.hidden) return;
+        const bounds = diagram.getBoundingClientRect();
+        if (!bounds.width || !bounds.height) return;
+        const scale = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(bounds.width * scale);
+        canvas.height = Math.round(bounds.height * scale);
+        drawing.setTransform(scale, 0, 0, scale, 0, 0);
+        const mode = modeFilter.value;
+        const max = Math.max(1, ...visible.map(edge => edge[mode] || 0));
+        const ordered = [...visible.filter(edge => edge.id !== selected), ...visible.filter(edge => edge.id === selected)];
+        lines = [];
+        ordered.forEach(edge => {
+          const p = linkPoints(edge, bounds);
+          if (!p) return;
+          const selectedLine = edge.id === selected;
+          const width = 2 + 9 * Math.sqrt((edge[mode] || 0) / max);
+          drawing.beginPath();
+          drawing.moveTo(p[0].x, p[0].y);
+          drawing.bezierCurveTo(p[1].x, p[1].y, p[2].x, p[2].y, p[3].x, p[3].y);
+          drawing.strokeStyle = selectedLine ? '#a34731' : matchesFocus(edge) ? '#608475b5' : '#a9b5a846';
+          drawing.lineWidth = width;
+          drawing.stroke();
+          if (matchesFocus(edge)) lines.push({edge, p, width});
+        });
+      }
+
+      function nearestLink(event) {
+        const rect = canvas.getBoundingClientRect();
+        const px = event.clientX - rect.left;
+        const py = event.clientY - rect.top;
+        let nearest = null;
+        let best = Infinity;
+        for (const { edge, p, width } of lines) {
+          for (let step = 1; step < 44; step++) {
+            const t = step / 44;
+            const a = 1 - t;
+            const x = a ** 3 * p[0].x + 3 * a ** 2 * t * p[1].x + 3 * a * t ** 2 * p[2].x + t ** 3 * p[3].x;
+            const y = a ** 3 * p[0].y + 3 * a ** 2 * t * p[1].y + 3 * a * t ** 2 * p[2].y + t ** 3 * p[3].y;
+            const dist = Math.hypot(px - x, py - y);
+            if (dist < best && dist <= Math.max(8, width / 2 + 3)) { best = dist; nearest = edge; }
+          }
+        }
+        return nearest;
+      }
+
+      function renderEdges() {
+        const list = byId('edges-table');
+        list.replaceChildren();
+        const subset = visible.filter(matchesFocus);
+        if (!subset.length) {
+          const row = element('tr');
+          const cell = element('td', 'No hay relaciones para este filtro.');
+          cell.colSpan = 9;
+          row.append(cell);
+          list.append(row);
+          return;
+        }
+        subset.forEach(edge => {
+          const row = element('tr', null, selected === edge.id ? 'row-highlight' : '');
+          const cell = element('td');
+          const button = element('button', `${edge.source} con ${edge.target.toLocaleLowerCase('es')}`, 'select-edge');
+          button.type = 'button';
+          button.dataset.edge = edge.id;
+          button.setAttribute('aria-pressed', String(selected === edge.id));
+          button.addEventListener('click', () => {
+            selectEdge(edge);
+            list.querySelector(`[data-edge="${edge.id}"]`)?.focus();
+          });
+          cell.append(button);
+          row.append(cell, element('td', edge.rule));
+          for (const field of ['count', 'comparable', 'unusual', 'novel', 'rare', 'empirical', 'ambiguous']) row.append(element('td', show(edge[field]), 'num'));
+          list.append(row);
+        });
+      }
+
+      function renderIqr() {
+        const pattern = normalized(search.value);
+        const rule = ruleFilter.value;
+        const filtered = iqr.filter(row => (!row.rule || matchRule(row.rule, rule)) && normalized(`${row.cohort} ${row.status}`).includes(pattern));
+        const body = byId('iqr-rows');
+        body.replaceChildren();
+        if (!filtered.length) {
+          const row = element('tr');
+          const cell = element('td', 'No hay grupos de comparación para mostrar.');
+          cell.colSpan = 9;
+          row.append(cell);
+          body.append(row);
+        }
+        filtered.slice(0,limit).forEach(record => {
+          const row = element('tr');
+          const cell = element('td', record.cohort || 'Grupo sin etiqueta');
+          if (record.status) cell.append(element('span', showState[record.status.toLowerCase()] || record.status.replaceAll('_', ' '), 'status'));
+          row.append(cell);
+          for (const key of ['n','scored','q1','q3','upper','outliers','outliers3','empirical']) row.append(element('td', show(record[key]), 'num'));
+          body.append(row);
+        });
+        addText('iqr-count', filtered.length ? `${show(Math.min(limit,filtered.length))} de ${show(filtered.length)} grupos · “—” indica dato no disponible o no aplicable.` : 'Los grupos dependen del histórico disponible para cada combinación.');
+        byId('more-iqr').hidden = filtered.length <= limit;
+      }
+
+      function updateSelection() {
+        const edge = activeEdge();
+        for (const [column, key] of [[debit, 'source'], [credit, 'target']]) {
+          for (const button of column.children) {
+            button.classList.toggle('in-pair', button.dataset.family === edge?.[key]);
+            button.setAttribute('aria-pressed', String(focusedNode?.key === key && focusedNode.label === button.dataset.family));
+          }
+        }
+        const count = visible.filter(matchesFocus).length;
+        addText('graph-summary', `${show(count)} ${count === 1 ? 'relación visible' : 'relaciones visibles'} · grosor por ${modes[modeFilter.value]}`);
+        renderDetail();
+        renderEdges();
+        requestAnimationFrame(draw);
+      }
+
+      function render() {
+        focusedNode = null;
+        const rule = ruleFilter.value;
+        const mode = modeFilter.value;
+        visible = edges.filter(edge => matchRule(edge.rule, rule) && edge[mode] > 0);
+        visible.sort((a,b) => b[mode] - a[mode] || b.count - a.count || a.rule.localeCompare(b.rule));
+        if (!visible.some(edge => edge.id === selected)) selected = visible[0]?.id ?? null;
+        const empty = !visible.length;
+        diagram.hidden = empty;
+        byId('diagram-heading').hidden = empty;
+        byId('legend').hidden = empty;
+        byId('graph-empty').hidden = !empty;
+        if (empty) {
+          const outsideRule = rule && edges.some(edge => edge[mode] > 0);
+          addText('graph-empty', outsideRule
+            ? 'Hay casos con esta señal en otras relaciones. Elige Todas las relaciones para verlos.'
+            : 'Este filtro no tiene relaciones visibles en la muestra.');
+        }
+        renderNodes();
+        updateSelection();
+        limit = 10;
+        renderIqr();
+      }
+
+      canvas.addEventListener('click', (event) => {
+        const edge = nearestLink(event);
+        if (edge) selectEdge(edge);
+      });
+      canvas.addEventListener('pointermove', (event) => { canvas.style.cursor = nearestLink(event) ? 'pointer' : 'default'; });
+      byId('reset').addEventListener('click', () => { ruleFilter.value = initialRule; modeFilter.value = 'count'; search.value = ''; selected = null; render(); });
+      byId('more-iqr').addEventListener('click', () => { limit += 10; renderIqr(); });
+      ruleFilter.addEventListener('change', render);
+      modeFilter.addEventListener('change', render);
+      search.addEventListener('input', () => { limit = 10; renderIqr(); });
+      if (typeof ResizeObserver === 'function') new ResizeObserver(() => requestAnimationFrame(draw)).observe(diagram);
+      else window.addEventListener('resize', draw);
+      main.hidden = false;
+      render();
+    })();
+  </script>
+</body>
+</html>

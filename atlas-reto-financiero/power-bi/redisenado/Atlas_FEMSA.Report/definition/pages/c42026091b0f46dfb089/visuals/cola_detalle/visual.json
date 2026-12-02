@@ -1,0 +1,531 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "cola_detalle",
+  "position": {
+    "x": 32,
+    "y": 396,
+    "z": 10900,
+    "height": 264,
+    "width": 1216,
+    "tabOrder": 10900
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ColaRevision"
+                    }
+                  },
+                  "Property": "asiento_id"
+                }
+              },
+              "queryRef": "ColaRevision.asiento_id",
+              "nativeQueryRef": "asiento_id",
+              "displayName": "Asiento"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ColaRevision"
+                    }
+                  },
+                  "Property": "prioridad_propuesta"
+                }
+              },
+              "queryRef": "ColaRevision.prioridad_propuesta",
+              "nativeQueryRef": "prioridad_propuesta",
+              "displayName": "Prioridad"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ColaRevision"
+                    }
+                  },
+                  "Property": "sociedad"
+                }
+              },
+              "queryRef": "ColaRevision.sociedad",
+              "nativeQueryRef": "sociedad",
+              "displayName": "Sociedad"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ColaRevision"
+                    }
+                  },
+                  "Property": "fecha_contable"
+                }
+              },
+              "queryRef": "ColaRevision.fecha_contable",
+              "nativeQueryRef": "fecha_contable",
+              "displayName": "Fecha contable"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ColaRevision"
+                    }
+                  },
+                  "Property": "moneda"
+                }
+              },
+              "queryRef": "ColaRevision.moneda",
+              "nativeQueryRef": "moneda",
+              "displayName": "Moneda"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ColaRevision"
+                    }
+                  },
+                  "Property": "importe_asiento"
+                }
+              },
+              "queryRef": "ColaRevision.importe_asiento",
+              "nativeQueryRef": "importe_asiento",
+              "displayName": "Importe del asiento"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ColaRevision"
+                    }
+                  },
+                  "Property": "reglas_con_coincidencia"
+                }
+              },
+              "queryRef": "ColaRevision.reglas_con_coincidencia",
+              "nativeQueryRef": "reglas_con_coincidencia",
+              "displayName": "Reglas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ColaRevision"
+                    }
+                  },
+                  "Property": "Motivo de revisión"
+                }
+              },
+              "queryRef": "ColaRevision.Motivo de revisión",
+              "nativeQueryRef": "Motivo de revisión",
+              "displayName": "Motivo de revisión"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ColaRevision"
+                  }
+                },
+                "Property": "prioridad_propuesta"
+              }
+            },
+            "direction": "Ascending"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ColaRevision"
+                  }
+                },
+                "Property": "fecha_contable"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Asientos priorizados'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#50615A'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DCE3DD'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DCE3DD'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F0F2EF'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#202923'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#202923'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#202923'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F7F9F7'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "8803c2679d25173a2d02",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ColaRevision"
+              }
+            },
+            "Property": "asiento_id"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "b383334a501d1dd02fb0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ColaRevision"
+              }
+            },
+            "Property": "prioridad_propuesta"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "a4aecd944b907cdd2c95",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ColaRevision"
+              }
+            },
+            "Property": "sociedad"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "d2f7d5e786779d000f62",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ColaRevision"
+              }
+            },
+            "Property": "fecha_contable"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "b9874286d9d52c4de7ad",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ColaRevision"
+              }
+            },
+            "Property": "moneda"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ad3b0ba258b4db0ee8a8",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ColaRevision"
+              }
+            },
+            "Property": "importe_asiento"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "5c6c603c68e8037e1f9c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ColaRevision"
+              }
+            },
+            "Property": "reglas_con_coincidencia"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "793dcac0e0eb3949a497",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ColaRevision"
+              }
+            },
+            "Property": "Motivo de revisión"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
