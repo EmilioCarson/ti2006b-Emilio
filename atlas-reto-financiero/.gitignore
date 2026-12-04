@@ -8,6 +8,7 @@ __pycache__/
 *.xlsm
 *.csv
 !/etapa-2/implementacion/grafo_femsa_powerbi.csv
+!/docs/02-organizacion/jira_reto_financiero.csv
 *.parquet
 *.jsonl
 *.hyper

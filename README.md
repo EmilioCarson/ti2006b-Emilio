@@ -13,6 +13,10 @@ TI2006B workshop. Keep the repository public unless the instructor explicitly
 authorizes a private alternative. A public repository allows real-time review
 of commits, branches, notebooks, pull requests, and assignment evidence.
 
+## Reto financiero FEMSA · equipo Atlas
+
+El proyecto del reto está en [`atlas-reto-financiero/`](atlas-reto-financiero/README.md): código, SQL, piloto en Databricks, tablero de Power BI, modelo dimensional y [reporte ejecutivo](atlas-reto-financiero/docs/reporte/Reporte_Ejecutivo_Atlas_FEMSA.pdf).
+
 ## First example: Pokémon analysis
 
 Start with [`notebooks/01-pokemon-go-analysis.ipynb`](notebooks/01-pokemon-go-analysis.ipynb).
