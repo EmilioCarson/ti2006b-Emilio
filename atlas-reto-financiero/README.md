@@ -10,7 +10,7 @@ El repositorio original del equipo es privado. Esta carpeta reúne lo necesario 
 | --- | --- |
 | Reporte ejecutivo individual (CRISP-DM, hallazgos, acciones y conclusión) | [PDF](docs/reporte/Reporte_Ejecutivo_Atlas_FEMSA.pdf) · [Word](docs/reporte/Reporte_Ejecutivo_Atlas_FEMSA.docx) · [Google Docs](https://docs.google.com/document/d/1mFcd7yMmqq8KFz_xC7z_0Q8MqPkXk9tG0nzfkzKw10A/edit) |
 | Presentación individual | [Diapositivas](https://claude.ai/artifact/HoJ5pX2JL63MpHJh2vC32n) |
-| Video del recorrido del repositorio | Pendiente: agregar enlace de YouTube |
+| Video del recorrido del repositorio | [YouTube](https://youtu.be/D91iWAMq2_Y) |
 | Modelo dimensional (Kimball, grano por línea) | [PDF](docs/04-modelo-dimensional/Modelo_Dimensional_Reto_Financiero_FEMSA_Atlas.pdf) · [draw.io](docs/04-modelo-dimensional/Modelo_Dimensional_FEMSA_Atlas.drawio) |
 | Arquitectura BI y organización del equipo | [Actividad 2.13](docs/02-organizacion/Actividad_2.13_Organizacion_y_arquitectura.pdf) · [draw.io](docs/02-organizacion/Arquitectura_BI_FEMSA_2.13.drawio) |
 | Entendimiento del socio formador | [PDF](docs/01-entendimiento/Entendimiento_del_socio_formador.pdf) |
