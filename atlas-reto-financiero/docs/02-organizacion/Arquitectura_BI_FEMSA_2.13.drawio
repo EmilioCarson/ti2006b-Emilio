@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" version="26.0.0" compressed="false">
+  <diagram id="femsa-bi-213" name="Arquitectura BI">
+    <mxGraphModel dx="1100" dy="640" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1180" pageHeight="790" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Arquitectura BI del reto financiero FEMSA" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Georgia;fontStyle=1;fontColor=#073762;fontSize=29;" vertex="1" parent="1">
+          <mxGeometry x="45" y="27" width="1090" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Actividad 2.13 · Equipo Atlas · Grupo 303 · Flujo del Excel de origen al tablero de Auditoría Interna" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontColor=#42546B;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="47" y="72" width="1090" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="accent" value="" style="shape=line;html=1;strokeColor=#B52C16;strokeWidth=3;" vertex="1" parent="1">
+          <mxGeometry x="45" y="104" width="1090" height="3" as="geometry"/>
+        </mxCell>
+        <mxCell id="fuentes" value="&lt;b&gt;01 · Fuentes&lt;/b&gt;&lt;br&gt;Excel sintético de FEMSA&lt;br&gt;&lt;br&gt;Registros de diario y catálogos de cuentas, sociedades, tipos de documento y usuarios." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EEF3F8;strokeColor=#073762;strokeWidth=1.5;fontFamily=Arial;fontSize=15;fontColor=#073762;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=11;" vertex="1" parent="1">
+          <mxGeometry x="45" y="140" width="285" height="138" as="geometry"/>
+        </mxCell>
+        <mxCell id="ingesta" value="&lt;b&gt;02 · Ingesta&lt;/b&gt;&lt;br&gt;Python / pandas en VS Code&lt;br&gt;&lt;br&gt;Controlar versión y conteo de filas. Conservar el Excel original en el área de acceso restringido." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EEF3F8;strokeColor=#073762;strokeWidth=1.5;fontFamily=Arial;fontSize=15;fontColor=#073762;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=11;" vertex="1" parent="1">
+          <mxGeometry x="448" y="140" width="285" height="138" as="geometry"/>
+        </mxCell>
+        <mxCell id="transformacion" value="&lt;b&gt;03 · Transformación&lt;/b&gt;&lt;br&gt;Python / pandas&lt;br&gt;&lt;br&gt;Tipar fechas e importes, enlazar catálogos, validar la clave de línea y registrar excepciones." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EEF3F8;strokeColor=#073762;strokeWidth=1.5;fontFamily=Arial;fontSize=15;fontColor=#073762;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=11;" vertex="1" parent="1">
+          <mxGeometry x="850" y="140" width="285" height="138" as="geometry"/>
+        </mxCell>
+        <mxCell id="almacenamiento" value="&lt;b&gt;04 · Almacenamiento analítico&lt;/b&gt;&lt;br&gt;PostgreSQL&lt;br&gt;&lt;br&gt;Tablas de líneas contables y dimensiones. Guardar alertas por asiento y regla, con referencia al origen." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EEF3F8;strokeColor=#073762;strokeWidth=1.5;fontFamily=Arial;fontSize=15;fontColor=#073762;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=11;" vertex="1" parent="1">
+          <mxGeometry x="850" y="380" width="285" height="138" as="geometry"/>
+        </mxCell>
+        <mxCell id="semantica" value="&lt;b&gt;05 · Modelo semántico&lt;/b&gt;&lt;br&gt;SQL / Python&lt;br&gt;&lt;br&gt;Agrupar líneas por asiento, evaluar reglas con versión y exponer los KPI en vistas con definiciones comunes." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EEF3F8;strokeColor=#073762;strokeWidth=1.5;fontFamily=Arial;fontSize=15;fontColor=#073762;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=11;" vertex="1" parent="1">
+          <mxGeometry x="448" y="380" width="285" height="138" as="geometry"/>
+        </mxCell>
+        <mxCell id="consumo" value="&lt;b&gt;06 · Tablero y revisión&lt;/b&gt;&lt;br&gt;Power BI&lt;br&gt;&lt;br&gt;Mostrar cobertura, alertas por regla y detalle del asiento. Filtrar por sociedad, periodo y regla." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EEF3F8;strokeColor=#073762;strokeWidth=1.5;fontFamily=Arial;fontSize=15;fontColor=#073762;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=11;" vertex="1" parent="1">
+          <mxGeometry x="45" y="380" width="285" height="138" as="geometry"/>
+        </mxCell>
+        <mxCell id="e12" value="5 hojas" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#073762;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Arial;fontColor=#42546B;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="fuentes" target="ingesta">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e23" value="Datos de origen" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#073762;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Arial;fontColor=#42546B;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="ingesta" target="transformacion">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e34" value="Líneas preparadas y catálogos" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#073762;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Arial;fontColor=#42546B;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="transformacion" target="almacenamiento">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e45" value="Hechos y&lt;br&gt;dimensiones" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#073762;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Arial;fontColor=#42546B;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="almacenamiento" target="semantica">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e54" value="Resultados de reglas" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#617B96;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;fontFamily=Arial;fontColor=#42546B;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.55;exitY=1;entryX=0.55;entryY=1;" edge="1" parent="1" source="semantica" target="almacenamiento">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="605" y="562"/>
+              <mxPoint x="1007" y="562"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e56" value="Vistas KPI&lt;br&gt;y alertas" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#073762;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Arial;fontColor=#42546B;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="semantica" target="consumo">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="controls" value="&lt;b&gt;Controles de seguridad, calidad y trazabilidad&lt;/b&gt;&lt;br&gt;Acceso por roles y datos de usuario restringidos · Conciliación por sociedad y periodo · Registro de carga, origen y versión de las reglas" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#F0F4F8;strokeColor=#9EB3C9;strokeWidth=1;fontFamily=Arial;fontSize=14;fontColor=#073762;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=14;" vertex="1" parent="1">
+          <mxGeometry x="45" y="605" width="1090" height="67" as="geometry"/>
+        </mxCell>
+        <mxCell id="grain" value="Una fila por línea contable en la base de detalle. Una alerta por combinación de asiento y regla en cada ejecución." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontColor=#42546B;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="47" y="685" width="1090" height="32" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,362 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="femsa-atlas-esquema-estrella" name="Modelo dimensional">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1280" pageHeight="820" background="#ffffff" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="equipo" value="EQUIPO ATLAS  /  RETO FINANCIERO FEMSA" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#4d4d4d;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1200" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="titulo" value="Modelo dimensional lógico" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=39;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="0" y="26" width="1200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="alcance" value="Esquema en estrella. Cada fila de la tabla de hechos es una línea contable." style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontStyle=0;fontColor=#4d4d4d;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="0" y="74" width="1200" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Fecha" value="" style="group;" vertex="1" parent="1">
+          <mxGeometry x="0" y="103" width="352" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Fecha_panel" value="" style="rounded=0;strokeColor=#858585;fillColor=#ffffff;" vertex="1" parent="Dim_Fecha">
+          <mxGeometry x="0" y="0" width="352" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Fecha_header_fill" value="" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontStyle=0;fontColor=#202020;strokeColor=#858585;fillColor=#ebebeb;spacing=0;" vertex="1" parent="Dim_Fecha">
+          <mxGeometry x="0" y="0" width="352" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Fecha_heading" value="Dim_Fecha" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Fecha">
+          <mxGeometry x="13" y="0" width="326" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Fecha_campo_0" value="PK sk_fecha · fecha, año, trimestre, mes, día" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13.4;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Fecha">
+          <mxGeometry x="13" y="45" width="326" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Fecha_campo_1" value="Día de la semana y fin de semana" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13.4;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Fecha">
+          <mxGeometry x="13" y="63" width="326" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Fecha_campo_2" value="Contable (datGLdate, fecha_contable_iso)" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13.4;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Fecha">
+          <mxGeometry x="13" y="81" width="326" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Fecha_campo_3" value="Captura (txtGLcreate, fecha_creacion_iso)" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13.4;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Fecha">
+          <mxGeometry x="13" y="99" width="326" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_Fecha" value="" parent="1" edge="1" source="Dim_Fecha" target="Fact_RegistroDiario" style="html=0;strokeColor=#737373;strokeWidth=1.45;endArrow=none;exitX=1;exitY=0.47619047619047616;exitPerimeter=0;entryX=0;entryY=0.09555555555555556;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_Fecha_uno" value="1" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="357" y="142" width="12" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_Fecha_varios" value="N" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="399" y="180" width="12" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_FechaCaptura" value="" parent="1" edge="1" source="Dim_Fecha" target="Fact_RegistroDiario" style="html=0;strokeColor=#737373;strokeWidth=1.45;endArrow=none;exitX=1;exitY=0.7698412698412699;exitPerimeter=0;entryX=0;entryY=0.18;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_FechaCaptura_uno" value="1" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="357" y="179" width="12" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_FechaCaptura_varios" value="N" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="399" y="218" width="12" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Sociedad" value="" style="group;" vertex="1" parent="1">
+          <mxGeometry x="0" y="255" width="352" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Sociedad_panel" value="" style="rounded=0;strokeColor=#858585;fillColor=#ffffff;" vertex="1" parent="Dim_Sociedad">
+          <mxGeometry x="0" y="0" width="352" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Sociedad_header_fill" value="" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontStyle=0;fontColor=#202020;strokeColor=#858585;fillColor=#ebebeb;spacing=0;" vertex="1" parent="Dim_Sociedad">
+          <mxGeometry x="0" y="0" width="352" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Sociedad_heading" value="Dim_Sociedad" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Sociedad">
+          <mxGeometry x="13" y="0" width="326" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Sociedad_campo_0" value="PK sk_sociedad · código (txtCia)" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13.4;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Sociedad">
+          <mxGeometry x="13" y="45" width="326" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Sociedad_campo_1" value="Nombre (sociedad_nombre) y país (sociedad_pais)" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13.4;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Sociedad">
+          <mxGeometry x="13" y="63" width="326" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Sociedad_campo_2" value="Moneda de referencia del catálogo" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13.4;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Sociedad">
+          <mxGeometry x="13" y="81" width="326" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_Sociedad" value="" parent="1" edge="1" source="Dim_Sociedad" target="Fact_RegistroDiario" style="html=0;strokeColor=#737373;strokeWidth=1.45;endArrow=none;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.3111111111111111;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_Sociedad_uno" value="1" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="357" y="288" width="12" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_Sociedad_varios" value="N" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="399" y="290" width="12" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Cuenta" value="" style="group;" vertex="1" parent="1">
+          <mxGeometry x="0" y="388" width="352" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Cuenta_panel" value="" style="rounded=0;strokeColor=#858585;fillColor=#ffffff;" vertex="1" parent="Dim_Cuenta">
+          <mxGeometry x="0" y="0" width="352" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Cuenta_header_fill" value="" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontStyle=0;fontColor=#202020;strokeColor=#858585;fillColor=#ebebeb;spacing=0;" vertex="1" parent="Dim_Cuenta">
+          <mxGeometry x="0" y="0" width="352" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Cuenta_heading" value="Dim_Cuenta" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Cuenta">
+          <mxGeometry x="13" y="0" width="326" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Cuenta_campo_0" value="PK sk_cuenta · número y descripción" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13.4;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Cuenta">
+          <mxGeometry x="13" y="45" width="326" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Cuenta_campo_1" value="(txtAccNo, txtAccDesc)" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13.4;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Cuenta">
+          <mxGeometry x="13" y="63" width="326" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Cuenta_campo_2" value="Rubro y naturaleza (cuenta_rubro, cuenta_naturaleza)" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13.4;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Cuenta">
+          <mxGeometry x="13" y="81" width="326" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Cuenta_campo_3" value="Prefijo derivado de la cuenta" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13.4;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Cuenta">
+          <mxGeometry x="13" y="99" width="326" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_Cuenta" value="" parent="1" edge="1" source="Dim_Cuenta" target="Fact_RegistroDiario" style="html=0;strokeColor=#737373;strokeWidth=1.45;endArrow=none;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.6222222222222222;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_Cuenta_uno" value="1" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="357" y="430" width="12" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_Cuenta_varios" value="N" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="399" y="430" width="12" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Usuario" value="" style="group;" vertex="1" parent="1">
+          <mxGeometry x="0" y="540" width="352" height="127" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Usuario_panel" value="" style="rounded=0;strokeColor=#858585;fillColor=#ffffff;" vertex="1" parent="Dim_Usuario">
+          <mxGeometry x="0" y="0" width="352" height="127" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Usuario_header_fill" value="" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontStyle=0;fontColor=#202020;strokeColor=#858585;fillColor=#ebebeb;spacing=0;" vertex="1" parent="Dim_Usuario">
+          <mxGeometry x="0" y="0" width="352" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Usuario_heading" value="Dim_Usuario" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Usuario">
+          <mxGeometry x="13" y="0" width="326" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Usuario_campo_0" value="PK sk_usuario · ID (txtUserId), área (usuario_area)" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13.4;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Usuario">
+          <mxGeometry x="13" y="45" width="326" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Usuario_campo_1" value="Nombre, sociedad asignada, posición de catálogo" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13.4;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Usuario">
+          <mxGeometry x="13" y="63" width="326" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Usuario_campo_2" value="Estatus, fecha de baja y tipo de usuario" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13.4;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Usuario">
+          <mxGeometry x="13" y="81" width="326" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_Usuario" value="" parent="1" edge="1" source="Dim_Usuario" target="Fact_RegistroDiario" style="html=0;strokeColor=#737373;strokeWidth=1.45;endArrow=none;exitX=1;exitY=0.5039370078740157;exitPerimeter=0;entryX=0;entryY=0.9311111111111111;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_Usuario_uno" value="1" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="357" y="583" width="12" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_Usuario_varios" value="N" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="399" y="569" width="12" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_TipoDocumento" value="" style="group;" vertex="1" parent="1">
+          <mxGeometry x="865" y="103" width="335" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_TipoDocumento_panel" value="" style="rounded=0;strokeColor=#858585;fillColor=#ffffff;" vertex="1" parent="Dim_TipoDocumento">
+          <mxGeometry x="0" y="0" width="335" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_TipoDocumento_header_fill" value="" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontStyle=0;fontColor=#202020;strokeColor=#858585;fillColor=#ebebeb;spacing=0;" vertex="1" parent="Dim_TipoDocumento">
+          <mxGeometry x="0" y="0" width="335" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_TipoDocumento_heading" value="Dim_TipoDocumento" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_TipoDocumento">
+          <mxGeometry x="13" y="0" width="309" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_TipoDocumento_campo_0" value="PK sk_tipo_documento · código (txtDocType)" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13.4;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_TipoDocumento">
+          <mxGeometry x="13" y="45" width="309" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_TipoDocumento_campo_1" value="Descripción (tipo_documento_descripcion)" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13.4;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_TipoDocumento">
+          <mxGeometry x="13" y="63" width="309" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_TipoDocumento_campo_2" value="Origen del tipo según el catálogo" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13.4;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_TipoDocumento">
+          <mxGeometry x="13" y="81" width="309" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_TipoDocumento" value="" parent="1" edge="1" source="Dim_TipoDocumento" target="Fact_RegistroDiario" style="html=0;strokeColor=#737373;strokeWidth=1.45;endArrow=none;exitX=0;exitY=0.5089285714285714;exitPerimeter=0;entryX=1;entryY=0.06222222222222222;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_TipoDocumento_uno" value="1" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="848" y="139" width="12" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_TipoDocumento_varios" value="N" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="806" y="178" width="12" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Transaccion" value="" style="group;" vertex="1" parent="1">
+          <mxGeometry x="865" y="235" width="335" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Transaccion_panel" value="" style="rounded=0;strokeColor=#858585;fillColor=#ffffff;" vertex="1" parent="Dim_Transaccion">
+          <mxGeometry x="0" y="0" width="335" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Transaccion_header_fill" value="" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontStyle=0;fontColor=#202020;strokeColor=#858585;fillColor=#ebebeb;spacing=0;" vertex="1" parent="Dim_Transaccion">
+          <mxGeometry x="0" y="0" width="335" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Transaccion_heading" value="Dim_Transaccion" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Transaccion">
+          <mxGeometry x="13" y="0" width="309" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Transaccion_campo_0" value="PK sk_transaccion · código (txtTrans)" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13.4;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Transaccion">
+          <mxGeometry x="13" y="45" width="309" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Transaccion_campo_1" value="Descripción a partir de un catálogo validado" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13.4;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Transaccion">
+          <mxGeometry x="13" y="63" width="309" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_Transaccion" value="" parent="1" edge="1" source="Dim_Transaccion" target="Fact_RegistroDiario" style="html=0;strokeColor=#737373;strokeWidth=1.45;endArrow=none;exitX=0;exitY=0.5104166666666666;exitPerimeter=0;entryX=1;entryY=0.24888888888888888;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_Transaccion_uno" value="1" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="848" y="263" width="12" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_Transaccion_varios" value="N" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="806" y="262" width="12" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Moneda" value="" style="group;" vertex="1" parent="1">
+          <mxGeometry x="865" y="352" width="335" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Moneda_panel" value="" style="rounded=0;strokeColor=#858585;fillColor=#ffffff;" vertex="1" parent="Dim_Moneda">
+          <mxGeometry x="0" y="0" width="335" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Moneda_header_fill" value="" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontStyle=0;fontColor=#202020;strokeColor=#858585;fillColor=#ebebeb;spacing=0;" vertex="1" parent="Dim_Moneda">
+          <mxGeometry x="0" y="0" width="335" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Moneda_heading" value="Dim_Moneda" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Moneda">
+          <mxGeometry x="13" y="0" width="309" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Moneda_campo_0" value="PK sk_moneda · código (txtCurncy)" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13.4;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Moneda">
+          <mxGeometry x="13" y="45" width="309" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Moneda_campo_1" value="Moneda del movimiento" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13.4;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Moneda">
+          <mxGeometry x="13" y="63" width="309" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_Moneda" value="" parent="1" edge="1" source="Dim_Moneda" target="Fact_RegistroDiario" style="html=0;strokeColor=#737373;strokeWidth=1.45;endArrow=none;exitX=0;exitY=0.5108695652173914;exitPerimeter=0;entryX=1;entryY=0.4911111111111111;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_Moneda_uno" value="1" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="848" y="378" width="12" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_Moneda_varios" value="N" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="806" y="371" width="12" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Unidad" value="" style="group;" vertex="1" parent="1">
+          <mxGeometry x="865" y="464" width="335" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Unidad_panel" value="" style="rounded=0;strokeColor=#858585;fillColor=#ffffff;" vertex="1" parent="Dim_Unidad">
+          <mxGeometry x="0" y="0" width="335" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Unidad_header_fill" value="" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontStyle=0;fontColor=#202020;strokeColor=#858585;fillColor=#ebebeb;spacing=0;" vertex="1" parent="Dim_Unidad">
+          <mxGeometry x="0" y="0" width="335" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Unidad_heading" value="Dim_Unidad" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Unidad">
+          <mxGeometry x="13" y="0" width="309" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Unidad_campo_0" value="PK sk_unidad · código (txtUnit)" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13.4;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Unidad">
+          <mxGeometry x="13" y="45" width="309" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Unidad_campo_1" value="PZA o sin unidad informada" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13.4;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Unidad">
+          <mxGeometry x="13" y="63" width="309" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_Unidad" value="" parent="1" edge="1" source="Dim_Unidad" target="Fact_RegistroDiario" style="html=0;strokeColor=#737373;strokeWidth=1.45;endArrow=none;exitX=0;exitY=0.5217391304347826;exitPerimeter=0;entryX=1;entryY=0.7311111111111112;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_Unidad_uno" value="1" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="848" y="491" width="12" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_Unidad_varios" value="N" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="806" y="479" width="12" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Indicadores" value="" style="group;" vertex="1" parent="1">
+          <mxGeometry x="865" y="576" width="335" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Indicadores_panel" value="" style="rounded=0;strokeColor=#858585;fillColor=#ffffff;" vertex="1" parent="Dim_Indicadores">
+          <mxGeometry x="0" y="0" width="335" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Indicadores_header_fill" value="" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontStyle=0;fontColor=#202020;strokeColor=#858585;fillColor=#ebebeb;spacing=0;" vertex="1" parent="Dim_Indicadores">
+          <mxGeometry x="0" y="0" width="335" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Indicadores_heading" value="Dim_Indicadores" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Indicadores">
+          <mxGeometry x="13" y="0" width="309" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Indicadores_campo_0" value="PK sk_indicadores · lado (txt_D/H)" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13.4;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Indicadores">
+          <mxGeometry x="13" y="45" width="309" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dim_Indicadores_campo_1" value="Tipo de afectación (txtTpAfec)" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13.4;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Dim_Indicadores">
+          <mxGeometry x="13" y="63" width="309" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_Indicadores" value="" parent="1" edge="1" source="Dim_Indicadores" target="Fact_RegistroDiario" style="html=0;strokeColor=#737373;strokeWidth=1.45;endArrow=none;exitX=0;exitY=0.5108695652173914;exitPerimeter=0;entryX=1;entryY=0.9511111111111111;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_Indicadores_uno" value="1" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="848" y="602" width="12" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="enlace_Indicadores_varios" value="N" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="806" y="578" width="12" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="Fact_RegistroDiario" value="" style="group;" vertex="1" parent="1">
+          <mxGeometry x="416" y="171" width="385" height="450" as="geometry" />
+        </mxCell>
+        <mxCell id="Fact_RegistroDiario_panel" value="" style="rounded=0;strokeColor=#858585;fillColor=#ffffff;" vertex="1" parent="Fact_RegistroDiario">
+          <mxGeometry x="0" y="0" width="385" height="450" as="geometry" />
+        </mxCell>
+        <mxCell id="Fact_RegistroDiario_header_fill" value="" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontStyle=0;fontColor=#202020;strokeColor=#858585;fillColor=#d8d8d8;spacing=0;" vertex="1" parent="Fact_RegistroDiario">
+          <mxGeometry x="0" y="0" width="385" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="Fact_RegistroDiario_heading" value="Fact_RegistroDiario" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontStyle=1;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Fact_RegistroDiario">
+          <mxGeometry x="13" y="0" width="359" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="Fact_RegistroDiario_campo_0" value="IDENTIDAD DE LA LÍNEA" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontStyle=1;fontColor=#4d4d4d;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Fact_RegistroDiario">
+          <mxGeometry x="13" y="45" width="359" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Fact_RegistroDiario_campo_1" value="PK sk_linea · ID del asiento y fila de origen" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14.5;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Fact_RegistroDiario">
+          <mxGeometry x="13" y="66" width="359" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Fact_RegistroDiario_campo_2" value="DD documento (txtDocNo), línea (txtBatchNo)" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14.5;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Fact_RegistroDiario">
+          <mxGeometry x="13" y="87" width="359" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Fact_RegistroDiario_campo_3" value="Ejercicio y periodo informados (txtYear, txtPeriod)" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14.5;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Fact_RegistroDiario">
+          <mxGeometry x="13" y="108" width="359" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Fact_RegistroDiario_campo_4" value="Posición de línea y de usuario en el registro" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14.5;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Fact_RegistroDiario">
+          <mxGeometry x="13" y="129" width="359" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Fact_RegistroDiario_campo_5" value="(txtPosicion, txtUserIdpos)" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14.5;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Fact_RegistroDiario">
+          <mxGeometry x="13" y="150" width="359" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Fact_RegistroDiario_campo_6" value="LLAVES A LAS DIMENSIONES" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontStyle=1;fontColor=#4d4d4d;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Fact_RegistroDiario">
+          <mxGeometry x="13" y="181" width="359" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Fact_RegistroDiario_campo_7" value="FK sk_fecha_contable · sk_fecha_captura" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14.5;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Fact_RegistroDiario">
+          <mxGeometry x="13" y="202" width="359" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Fact_RegistroDiario_campo_8" value="FK sk_sociedad · sk_cuenta · sk_usuario" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14.5;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Fact_RegistroDiario">
+          <mxGeometry x="13" y="223" width="359" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Fact_RegistroDiario_campo_9" value="FK sk_tipo_documento · sk_transaccion" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14.5;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Fact_RegistroDiario">
+          <mxGeometry x="13" y="244" width="359" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Fact_RegistroDiario_campo_10" value="FK sk_moneda · sk_unidad · sk_indicadores" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14.5;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Fact_RegistroDiario">
+          <mxGeometry x="13" y="265" width="359" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Fact_RegistroDiario_campo_11" value="MEDICIONES DE LA LÍNEA" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontStyle=1;fontColor=#4d4d4d;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Fact_RegistroDiario">
+          <mxGeometry x="13" y="296" width="359" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Fact_RegistroDiario_campo_12" value="Importe original firmado (varAmt)" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14.5;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Fact_RegistroDiario">
+          <mxGeometry x="13" y="317" width="359" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Fact_RegistroDiario_campo_13" value="Importe firmado en MXN (valAmt_mxp)" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14.5;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Fact_RegistroDiario">
+          <mxGeometry x="13" y="338" width="359" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Fact_RegistroDiario_campo_14" value="Factor de cambio informado (txtTC)" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14.5;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Fact_RegistroDiario">
+          <mxGeometry x="13" y="359" width="359" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Fact_RegistroDiario_campo_15" value="Valor informado con unidad (txtUnitNo)" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14.5;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Fact_RegistroDiario">
+          <mxGeometry x="13" y="380" width="359" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Fact_RegistroDiario_campo_16" value="Conteo de línea (1) · cargos y abonos derivados" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14.5;fontStyle=0;fontColor=#202020;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="Fact_RegistroDiario">
+          <mxGeometry x="13" y="401" width="359" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="llaves" value="PK = llave primaria   ·   FK = llave foránea   ·   DD = dimensión degenerada   ·   1 a N = uno a muchos" style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14.5;fontStyle=0;fontColor=#4d4d4d;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="0" y="696" width="1200" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="lectura" value="Dim_Fecha participa dos veces: fecha contable y fecha de captura. Los campos de origen se muestran entre paréntesis." style="text;html=0;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14.5;fontStyle=0;fontColor=#4d4d4d;strokeColor=none;fillColor=none;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="0" y="721" width="1200" height="22" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
